@@ -1,0 +1,552 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Who Bears the Cost of Tourism?</title>
+<meta name="description" content="A stakeholder analysis of overtourism in Barcelona and Bali, with sources.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<style>
+/* Layout: photo-led field guide. Two places, two colours (Barcelona tile blue, Bali terrace green), one marigold accent for citations. */
+:root{
+  --paper:#f3f5f1; --card:#ffffff; --ink:#15201d; --muted:#56635e; --line:#d6dcd6;
+  --bcn:#1c4f8f; --bali:#3a6b37; --sun:#b9770c; --sun-soft:#f6e6c4; --on-photo:#ffffff; --shade:rgba(10,16,14,.62);
+  --display:"Bricolage Grotesque",ui-sans-serif,system-ui,sans-serif;
+  --body:"Source Serif 4",Georgia,"Times New Roman",serif;
+  --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+  --measure:66ch; --wide:1180px;
+}
+/* dark by default */
+:root:not([data-theme="light"]){
+  --paper:#0e1412; --card:#151d1a; --ink:#e7ece9; --muted:#9aa7a1; --line:#28332f;
+  --bcn:#86b4ec; --bali:#93c98d; --sun:#f0b54a; --sun-soft:#3a2f17; --shade:rgba(0,0,0,.66); color-scheme:dark}
+:root[data-theme="dark"]{
+  --paper:#0e1412; --card:#151d1a; --ink:#e7ece9; --muted:#9aa7a1; --line:#28332f;
+  --bcn:#86b4ec; --bali:#93c98d; --sun:#f0b54a; --sun-soft:#3a2f17; --shade:rgba(0,0,0,.66); color-scheme:dark}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+body{background:var(--paper);color:var(--ink);font:400 1.125rem/1.65 var(--body);-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--paper)}
+h1,h2,h3,h4{font-family:var(--display);line-height:1.08;text-wrap:balance;margin:0;letter-spacing:-.015em}
+p{margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px;border-radius:4px}
+.wrap{max-width:var(--wide);margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.eyebrow{font:600 .85rem/1.2 var(--display);color:var(--muted)}
+.prose{max-width:var(--measure);display:grid;gap:1.1em}
+.section{padding-block:clamp(56px,9vw,112px)}
+.section-head{display:grid;gap:14px;margin-bottom:clamp(28px,4vw,48px);max-width:820px}
+.section-head h2{font-size:clamp(1.8rem,3.8vw,2.7rem);font-weight:700}
+.section-head p{color:var(--muted);font-size:1.15rem}
+.bcn{color:var(--bcn)} .bali{color:var(--bali)}
+
+/* nav */
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:20px;height:56px}
+.nav .brand{font:700 1rem var(--display);text-decoration:none;white-space:nowrap}
+.nav ul{display:flex;gap:4px;list-style:none;margin:0 0 0 auto;padding:0;overflow-x:auto;scrollbar-width:none}
+.nav ul a{display:block;padding:8px 10px;border-radius:6px;font:500 .78rem var(--mono);letter-spacing:.06em;text-transform:uppercase;text-decoration:none;color:var(--muted);white-space:nowrap}
+.nav ul a:hover,.nav ul a.on{color:var(--ink);background:var(--line)}
+.progress{display:none}
+@media (max-width:760px){.nav .brand{display:none}.nav ul{margin:0}}
+
+/* hero */
+.hero{position:relative;min-height:min(86vh,820px);display:grid;align-items:end;color:var(--on-photo);overflow:hidden;background:#1b2a33}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;max-width:none;}
+@keyframes drift{from{transform:scale(1.08)}to{transform:scale(1)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,14,18,.15) 0%,rgba(8,14,18,.35) 45%,rgba(8,14,18,.88) 100%)}
+.hero .wrap{position:relative;z-index:1;padding-block:120px 56px;display:grid;gap:22px;width:100%}
+.hero .eyebrow{color:rgba(255,255,255,.82)}
+.hero h1{font-size:clamp(2.4rem,6.5vw,5rem);font-weight:700;max-width:16ch}
+.hero h1 em{font-style:normal;color:#f6c45c}
+.hero .dek{font-size:clamp(1.1rem,2vw,1.4rem);max-width:56ch;color:rgba(255,255,255,.9)}
+.byline{display:flex;flex-wrap:wrap;gap:8px 22px;font:400 .8rem var(--mono);color:rgba(255,255,255,.78);letter-spacing:.04em}
+.hero .credit{position:absolute;right:max(12px,env(safe-area-inset-right,0px));bottom:10px;z-index:1;font:400 .68rem var(--mono);color:rgba(255,255,255,.6)}
+.hero .credit a{color:inherit}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stat{padding:28px 22px;display:grid;gap:8px;align-content:start;border-left:1px solid var(--line)}
+.stat:first-child{border-left:0;padding-left:0}
+.stat b{font:700 clamp(1.8rem,3.4vw,2.5rem)/1 var(--display);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.stat span{font-size:.95rem;color:var(--muted);line-height:1.45}
+@media (max-width:860px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stat:nth-child(3){border-left:0;padding-left:0}.stat:nth-child(n+3){border-top:1px solid var(--line)}}
+@media (max-width:440px){.stats{grid-template-columns:1fr}.stat{border-left:0;padding-left:0}.stat+.stat{border-top:1px solid var(--line)}}
+
+/* citations */
+.cite{font:500 .72em var(--mono);letter-spacing:.02em;text-decoration:none;color:var(--sun);background:var(--sun-soft);padding:.12em .45em;border-radius:4px;white-space:nowrap;vertical-align:.08em;cursor:pointer;border:0}
+.cite:hover{text-decoration:underline}
+.pop{position:absolute;z-index:40;max-width:min(420px,calc(100vw - 32px));background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:14px 16px;box-shadow:0 12px 40px rgba(0,0,0,.18);font:400 .9rem/1.5 var(--body)}
+.pop .eyebrow{display:block;margin-bottom:6px}
+.pop a{color:var(--bcn)}
+
+/* intro */
+.intro{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:clamp(32px,6vw,80px);align-items:start}
+.aside{position:sticky;top:90px;display:grid;gap:14px;padding:24px;background:var(--card);border:1px solid var(--line);border-radius:14px}
+.aside h3{font-size:1.35rem}
+.aside p{font-size:1rem;color:var(--muted)}
+.legend{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.legend li{display:grid;grid-template-columns:14px 1fr;gap:10px;align-items:start;font-size:.95rem;line-height:1.4}
+.legend i{width:14px;height:14px;border-radius:50%;margin-top:4px}
+@media (max-width:900px){.intro{grid-template-columns:1fr}.aside{position:static}}
+
+/* places */
+.place{display:grid;gap:22px;margin-bottom:clamp(48px,7vw,88px)}
+.place-title{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px}
+.place-title h3{font-size:clamp(1.8rem,3.6vw,2.6rem);font-weight:800}
+.place-title .eyebrow{color:inherit}
+.place>p{max-width:var(--measure);color:var(--muted)}
+.gallery{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:200px;gap:10px}
+.gallery figure{margin:0;position:relative;overflow:hidden;border-radius:10px;background:var(--line);grid-column:span 2}
+.gallery figure.big{grid-column:span 4;grid-row:span 2}
+.gallery figure.tall{grid-row:span 2}
+.gallery button{all:unset;display:block;width:100%;height:100%;cursor:zoom-in}
+.gallery button:focus-visible{outline:3px solid var(--sun);outline-offset:-3px}
+.gallery img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.gallery figure:hover img{transform:scale(1.04)}
+.gallery figcaption{position:absolute;inset:auto 0 0;padding:28px 14px 12px;background:linear-gradient(transparent,rgba(0,0,0,.78));color:#fff;font:400 .85rem/1.35 var(--body);pointer-events:none}
+.gallery figcaption b{display:block;font:700 .95rem var(--display)}
+@media (max-width:760px){.gallery{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:170px}.gallery figure,.gallery figure.tall{grid-column:span 1;grid-row:span 1}.gallery figure.big{grid-column:span 2;grid-row:span 2}}
+
+/* lightbox */
+dialog.lb{border:0;padding:0;background:transparent;max-width:min(1200px,94vw);max-height:92vh;color:#fff}
+dialog.lb::backdrop{background:rgba(5,8,8,.9)}
+dialog.lb img{display:block;max-height:78vh;width:auto;margin:0 auto;border-radius:8px}
+dialog.lb .cap{display:flex;justify-content:space-between;gap:16px;align-items:start;padding:14px 4px 0;font:400 .95rem/1.45 var(--body)}
+dialog.lb .cap small{display:block;font:400 .75rem var(--mono);color:rgba(255,255,255,.65);margin-top:4px}
+dialog.lb .cap a{color:#f6c45c}
+dialog.lb .x{flex:none;font:500 .8rem var(--mono);background:rgba(255,255,255,.12);color:#fff;border:0;border-radius:6px;padding:8px 12px;cursor:pointer}
+
+/* stakeholders */
+.stance{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(20px,3vw,32px);display:grid;gap:26px}
+.scale{position:relative;padding:44px 0 8px}
+.scale-track{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--bali),var(--sun),var(--bcn))}
+.scale-track{position:relative}
+.zone{position:absolute;left:48%;width:26%;top:-6px;height:18px;border:2px dashed var(--ink);border-radius:9px;opacity:.55}
+.scale-ends{display:flex;justify-content:space-between;font:500 .72rem var(--mono);color:var(--muted);letter-spacing:.06em;text-transform:uppercase;margin-top:12px;gap:12px}
+.scale-ends span:last-child{text-align:right}
+.pin{position:absolute;top:0;transform:translateX(-50%);display:grid;justify-items:center;gap:4px;background:none;border:0;cursor:pointer;color:var(--muted);font:500 .7rem var(--mono);padding:0}
+.pin span{white-space:nowrap;padding:3px 7px;border-radius:4px;transition:background .2s,color .2s}
+.pin::after{content:"";width:14px;height:14px;border-radius:50%;background:var(--card);border:3px solid currentColor;margin-top:2px}
+.pin.on{color:var(--ink)} .pin.on span{background:var(--ink);color:var(--paper)}
+@media (max-width:640px){.pin span{display:none}}
+.tabs{display:flex;flex-wrap:wrap;gap:8px}
+.tab{font:600 .95rem var(--display);padding:10px 16px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.tab[aria-selected="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.panel{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(24px,4vw,48px)}
+.panel h3{font-size:clamp(1.5rem,2.8vw,2.1rem);margin-bottom:14px}
+.panel .claim{font-size:1.2rem;line-height:1.55}
+.facts{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px 18px;margin:0;align-content:start}
+.facts dt{font:500 .72rem/1.9 var(--mono);text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
+.facts dd{margin:0;font-size:1rem;line-height:1.5}
+blockquote.q{margin:22px 0 0;padding:18px 20px;border-radius:10px;background:var(--sun-soft);font:italic 400 1.15rem/1.5 var(--body)}
+blockquote.q footer{margin-top:8px;font:500 .75rem var(--mono);font-style:normal;color:var(--muted)}
+.panel .more{margin-top:18px;display:grid;gap:12px;color:var(--muted);font-size:1.02rem}
+@media (max-width:860px){.panel{grid-template-columns:1fr}}
+
+/* chart */
+.split2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center}
+.chart{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px}
+.chart svg{width:100%;height:auto;display:block}
+.chart .t{font:500 12px var(--mono);fill:var(--muted)}
+.chart .v{font:800 30px var(--display);fill:var(--ink)}
+.chart .grid{stroke:var(--line)}
+.chart .src{margin-top:10px;font:400 .8rem var(--mono);color:var(--muted)}
+.bar{transform-box:fill-box;transform-origin:bottom;transition:transform 1.1s cubic-bezier(.2,.8,.2,1)}
+.chart:not(.seen) .bar{transform:scaleY(.04)}
+@media (max-width:860px){.split2{grid-template-columns:1fr}}
+
+/* matrix */
+.agree{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:40px}
+.agree div{padding:22px;border-top:3px solid var(--bali);background:var(--card);border-radius:0 0 12px 12px;display:grid;gap:8px}
+.agree h4{font-size:1.15rem}
+.agree p{font-size:1rem;color:var(--muted)}
+@media (max-width:860px){.agree{grid-template-columns:1fr}}
+.table-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+table.m{border-collapse:collapse;width:100%;min-width:760px;font-size:.98rem}
+table.m th,table.m td{padding:16px 18px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+table.m thead th{font:600 .95rem var(--display);background:var(--paper)}
+table.m tbody th{font:500 .75rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);width:120px}
+table.m tr:last-child td,table.m tr:last-child th{border-bottom:0}
+table.m td.hl{background:var(--sun-soft)}
+.mtoggle{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;align-items:center}
+.mtoggle .eyebrow{margin-right:6px}
+
+/* conclusion */
+.closing{background:var(--ink);color:var(--paper)}
+.closing .wrap{display:grid;gap:28px}
+.closing .eyebrow{color:color-mix(in srgb,var(--paper) 65%,transparent)}
+.closing blockquote{margin:0;font:600 clamp(1.5rem,3.4vw,2.4rem)/1.2 var(--display);letter-spacing:-.02em;max-width:22ch;text-wrap:balance}
+.closing blockquote mark{background:none;color:var(--sun)}
+.closing p{max-width:var(--measure);color:color-mix(in srgb,var(--paper) 78%,transparent)}
+
+/* sources */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.chip{font:500 .8rem var(--mono);padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.bib{display:grid;gap:12px;list-style:none;margin:0;padding:0}
+.bib li{background:var(--card);border:1px solid var(--line);border-radius:12px;transition:box-shadow .4s,border-color .4s}
+.bib li.flash{border-color:var(--sun);box-shadow:0 0 0 4px var(--sun-soft)}
+.bib details>summary{list-style:none;cursor:pointer;padding:20px 22px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:start}
+.bib details>summary::-webkit-details-marker{display:none}
+.bib .mla{padding-left:2em;text-indent:-2em;font-size:1rem;line-height:1.55}
+.bib .mla a{color:var(--bcn);overflow-wrap:anywhere}
+.bib .tags{display:flex;gap:6px;margin-top:10px;padding-left:2em;flex-wrap:wrap}
+.tag{font:500 .68rem var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;border-radius:4px;border:1px solid currentColor}
+.plus{font:500 .75rem var(--mono);color:var(--muted);white-space:nowrap;padding-top:4px}
+details[open] .plus::before{content:"Hide note"} details:not([open]) .plus::before{content:"Read note"}
+.bib .note{padding:0 22px 22px calc(22px + 2em);display:grid;gap:12px;color:var(--muted);font-size:1rem;max-width:calc(var(--measure) + 4em)}
+@media (max-width:600px){
+  .bib details>summary{grid-template-columns:1fr;padding:18px}
+  .bib .mla,.bib .tags{padding-left:0;text-indent:0}
+  .bib .note{padding:0 18px 18px}
+  .nav ul a{padding:8px 7px;letter-spacing:.02em}
+}
+.credits{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px 28px;margin:0;padding:0;list-style:none;font:400 .8rem/1.5 var(--mono);color:var(--muted)}
+.credits a{color:var(--ink)}
+footer.site{border-top:1px solid var(--line);padding-block:36px;font:400 .8rem var(--mono);color:var(--muted)}
+footer.site .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between}
+</style>
+
+</head>
+<body>
+<nav class="nav" aria-label="Sections">
+  <div class="wrap">
+    <a class="brand" href="#top">Who Bears the Cost?</a>
+    <ul>
+      <li><a href="#places">Places</a></li>
+      <li><a href="#positions">Positions</a></li>
+      <li><a href="#land">Land</a></li>
+      <li><a href="#debate">Debate</a></li>
+      <li><a href="#sources">Sources</a></li>
+    </ul>
+  </div>
+  <div class="progress" id="progress"></div>
+</nav>
+
+<header class="hero" id="top">
+  <img src="img/hero.jpg" alt="Aerial view of Barcelona at sunset, with the port in the foreground and the Eixample grid stretching to the hills" fetchpriority="high">
+  <div class="wrap">
+    <span class="eyebrow">Barcelona &amp; Bali</span>
+    <h1>Who bears the <em>cost</em> of tourism?</h1>
+    <p class="dek">Two of the world's most visited places, four groups with a stake, and a shared puzzle: how to keep what tourism gives without leaving residents to carry its costs.</p>
+    <div class="byline"><span>Jacob Benson</span><span>ENGL 20803 · Dr. Parijs</span><span>6 November 2026</span></div>
+  </div>
+  <span class="credit">Photo: M McBey, <a href="https://commons.wikimedia.org/wiki/File:Evening_light_over_Barcelona.jpg" target="_blank" rel="noopener">CC BY 2.0</a></span>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="stats" aria-label="Key figures">
+      <div class="stat"><b class="bcn">26.1M</b><span>visitors to Barcelona and its region in 2025 <button class="cite" data-src="mekles">Mekles</button></span></div>
+      <div class="stat"><b class="bcn">$15.4B</b><span>in direct tourism spending in Barcelona <button class="cite" data-src="mekles">Mekles</button></span></div>
+      <div class="stat"><b class="bali">81 → 22</b><span>hectares of farmland left in Sanur, Bali, 1993 to 2009 <button class="cite" data-src="putra">Maha Putra et al.</button></span></div>
+      <div class="stat"><b>2,742</b><span>Spanish news items studied on Barcelona's tourism model <button class="cite" data-src="gonzalez">González-Reverté &amp; Soliguer-Guix</button></span></div>
+    </div>
+  </div>
+
+  <section class="section" id="intro">
+    <div class="wrap intro">
+      <div class="prose">
+        <p>Travel has become one of the world's biggest industries. Barcelona, Spain, and Bali, Indonesia, show the debate over its limits pretty clearly. Tourism brings jobs and spending to both. Barcelona and the region around it welcomed 26.1 million visitors in 2025 <button class="cite" data-src="mekles">Mekles</button>. At the same time, residents describe crowded public spaces, rising housing costs, and changes to everyday life, while the visitors who support the local economy add to those pressures.</p>
+        <p>If TCU suddenly added twenty thousand people, campus would feel different to everyone who's already there. Residents, businesses, governments, tourists, and environmental and cultural organizations all have a stake but rarely define the problem the same way.</p>
+        <p>This analysis overviews four positions found in the secondary sources. Readers should care because most of us travel now or will soon. Where and how we visit affects the communities we enter. The harder question is how many visitors, where, and on whose terms.</p>
+      </div>
+      <aside class="aside" aria-label="The four positions">
+        <span class="eyebrow">The four positions</span>
+        <ul class="legend">
+          <li><i style="background:var(--bcn)"></i><span><b>Residents &amp; activists</b> want to reduce tourism's impact</span></li>
+          <li><i style="background:var(--muted)"></i><span><b>Governments &amp; policymakers</b> favor regulation</span></li>
+          <li><i style="background:var(--sun)"></i><span><b>The tourism economy &amp; visitors</b> stress economic value</span></li>
+          <li><i style="background:var(--bali)"></i><span><b>Cultural &amp; environmental stewards</b> put identity and sustainability first</span></li>
+        </ul>
+        <a class="tab" href="#positions" style="text-align:center;text-decoration:none">Explore the positions ↓</a>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section" id="places" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">The places</span>
+        <h2>Two destinations under pressure</h2>
+        <p>Select any photo to enlarge it. Captions link each place to the source that discusses it.</p>
+      </div>
+
+      <article class="place bcn">
+        <div class="place-title"><h3>Barcelona, Spain</h3></div>
+        <p>Barcelona's 2017 summer protests drew international attention, and in October 2026 residents of Barcelona and other Spanish cities marched again over housing costs they link to mass tourism and short-term rentals. The city has answered with a higher combined tourist tax and plans to restrict short-stay cruise tourism.</p>
+        <div class="gallery">
+          <figure class="big"><button data-lb="sagrada"><img src="img/sagrada.jpg" alt="The Sagrada Família basilica towers against a blue sky" loading="lazy"></button><figcaption><b>Sagrada Família</b>One of the crowded areas a travel writer describes <span>(Mekles)</span></figcaption></figure>
+          <figure class="tall"><button data-lb="rambla"><img src="img/rambla.jpg" alt="View down La Rambla from the Columbus monument, the tree-lined boulevard full of people" loading="lazy"></button><figcaption><b>La Rambla</b>Seen from the Columbus monument</figcaption></figure>
+          <figure><button data-lb="guell"><img src="img/guell.jpg" alt="Visitors on the mosaic terrace of Park Güell above the city" loading="lazy"></button><figcaption><b>Park Güell</b>Gaudí's hilltop park</figcaption></figure>
+          <figure><button data-lb="cruise"><img src="img/cruise.jpg" alt="A large cruise ship docked at the Port of Barcelona" loading="lazy"></button><figcaption><b>Port of Barcelona</b>Short-stay cruise tourism faces new limits</figcaption></figure>
+          <figure><button data-lb="barceloneta"><img src="img/barceloneta.jpg" alt="Barceloneta beach with sunbathers and apartment blocks behind" loading="lazy"></button><figcaption><b>Barceloneta</b>The city's busiest beach</figcaption></figure>
+        </div>
+      </article>
+
+      <article class="place bali">
+        <div class="place-title"><h3>Bali, Indonesia</h3></div>
+        <p>Many Balinese consider tourism a failure even though the island is famous as a destination. South Bali has felt modernization hardest, the Benoa Bay reclamation plan on a sacred ceremonial site drew strong protest, and in Sanur tourism now outweighs farming as the main source of income.</p>
+        <div class="gallery">
+          <figure class="big"><button data-lb="jatiluwih"><img src="img/jatiluwih.jpg" alt="Terraced green rice fields at Jatiluwih, Bali, with palm trees and mountains" loading="lazy"></button><figcaption><b>Rice terraces at Jatiluwih</b>In Sanur, farmland like this fell from 81 to 22 hectares <span>(Maha Putra et al.)</span></figcaption></figure>
+          <figure class="tall"><button data-lb="besakih"><img src="img/besakih.jpg" alt="The tiered shrines of Pura Besakih, Bali's mother temple, on a mountainside" loading="lazy"></button><figcaption><b>Pura Besakih</b>Ritual life that tourism income helps fund</figcaption></figure>
+          <figure><button data-lb="sanur"><img src="img/sanur.jpg" alt="Morning light over Sanur Beach with traditional boats on the water" loading="lazy"></button><figcaption><b>Sanur Beach</b>A village turned destination</figcaption></figure>
+          <figure><button data-lb="tanahlot"><img src="img/tanahlot.jpg" alt="Tanah Lot sea temple on its rock island at sunset, with visitors on the shore" loading="lazy"></button><figcaption><b>Tanah Lot</b>Sea temple and major attraction</figcaption></figure>
+          <figure><button data-lb="ubud"><img src="img/ubud.jpg" alt="A street in Ubud lined with shops and visitors" loading="lazy"></button><figcaption><b>Ubud</b>Central Bali's cultural hub</figcaption></figure>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" id="positions" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">The stakeholders</span>
+        <h2>Four positions, one shared problem</h2>
+        <p>Choose a position to see its claim, its reasoning, the evidence it relies on, and who speaks for it in the sources.</p>
+      </div>
+      <div class="stance">
+        <div class="scale" aria-hidden="true">
+          <div id="pins"></div>
+          <div class="scale-track"><span class="zone"></span></div>
+          <div class="scale-ends"><span>Keep tourism as it is</span><span>Keep it, within limits</span><span>Large reductions</span></div>
+        </div>
+        <div class="tabs" role="tablist" aria-label="Positions" id="tabs"></div>
+        <div id="panel" role="tabpanel" aria-live="polite"></div>
+      </div>
+      <p class="eyebrow" style="margin-top:14px;text-transform:none;letter-spacing:.02em">Scale placement reflects how much change each position calls for, as described in this analysis. The dashed band marks the ground where regulation and stewardship overlap: tourism kept, with limits.</p>
+    </div>
+  </section>
+
+  <section class="section" id="land" style="padding-top:0">
+    <div class="wrap split2">
+      <div class="prose">
+        <span class="eyebrow bali">Land use in Sanur</span>
+        <h2 style="font-size:clamp(2rem,4.4vw,3.2rem);font-weight:800">Nearly three quarters of the farmland, gone in sixteen years</h2>
+        <p>Using urban morphology, the study of a settlement's physical form and how it changes, Maha Putra et al. trace Sanur's shift from an agricultural village to a tourist destination <button class="cite" data-src="putra">Maha Putra et al.</button>.</p>
+        <p>Residents appreciate the income, which helps fund rituals. They also criticize development on rice fields and report little influence over decisions dominated by investors and the formal government.</p>
+      </div>
+      <figure class="chart seen" id="chart" style="margin:0">
+        <svg viewBox="0 0 420 300" role="img" aria-label="Agricultural land in Sanur: 81 hectares in 1993, 22 hectares in 2009">
+          <line class="grid" x1="40" x2="400" y1="250" y2="250"/>
+          <line class="grid" x1="40" x2="400" y1="150" y2="150" stroke-dasharray="3 4"/>
+          <line class="grid" x1="40" x2="400" y1="50" y2="50" stroke-dasharray="3 4"/>
+          <text class="t" x="34" y="254" text-anchor="end">0</text>
+          <text class="t" x="34" y="154" text-anchor="end">40</text>
+          <text class="t" x="34" y="54" text-anchor="end">80</text>
+          <!-- scale: 2.5px per hectare, baseline y=250 -->
+          <rect class="bar" x="90" y="47.5" width="100" height="202.5" rx="4" fill="var(--bali)"/>
+          <rect class="bar" x="250" y="195" width="100" height="55" rx="4" fill="var(--sun)"/>
+          <text class="v" x="140" y="36" text-anchor="middle">81 ha</text>
+          <text class="v" x="300" y="183" text-anchor="middle">22 ha</text>
+          <text class="t" x="140" y="272" text-anchor="middle">1993</text>
+          <text class="t" x="300" y="272" text-anchor="middle">2009</text>
+          <text class="t" x="400" y="292" text-anchor="end">−73%</text>
+        </svg>
+        <figcaption class="src">Agricultural land in Sanur, hectares. Source: Maha Putra et al., 2019.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section" id="debate" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Comparing the positions</span>
+        <h2>They agree more on the problem than on the fix</h2>
+      </div>
+      <div class="agree">
+        <div><h4>Gains and strain</h4><p>All four positions acknowledge that tourism brings both economic gains and social strain.</p></div>
+        <div><h4>Pressure on places</h4><p>Three describe pressure on housing, land, or public space. The economic position weighs that pressure against income.</p></div>
+        <div><h4>Who decides</h4><p>Stewards and residents want a bigger say, while governments present regulation as an answer to resident concerns.</p></div>
+      </div>
+      <div class="mtoggle"><span class="eyebrow">Highlight a position</span><span id="mchips"></span></div>
+      <div class="table-scroll">
+        <table class="m" id="matrix">
+          <thead><tr><th scope="col"></th><th scope="col" class="bcn">Residents &amp; activists</th><th scope="col">Governments</th><th scope="col" style="color:var(--sun)">Tourism economy</th><th scope="col" class="bali">Stewards</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Scale</th><td>Large reductions or structural change</td><td>Keep tourism, manage it; mainstream debate stops short of a “transformative turn”</td><td>Continue; benefits are large and hard to replace</td><td>Reshape it to protect land, water, and ritual</td></tr>
+            <tr><th scope="row">Process</th><td>Protest and direct action <button class="cite" data-src="hughes">Hughes</button></td><td>Taxes and rules <button class="cite" data-src="mekles">Mekles</button></td><td>Visitor counts and spending guide decisions</td><td>A negotiation platform with residents, leaders, business, government, and investors <button class="cite" data-src="putra">Maha Putra et al.</button></td></tr>
+            <tr><th scope="row">Values</th><td>Affordable housing, belonging</td><td>Economic stability, public order</td><td>Economic opportunity, freedom to explore</td><td>Tradition, ecological harmony</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section closing">
+    <div class="wrap">
+      <span class="eyebrow">The takeaway</span>
+      <blockquote>A debate that's less about whether tourism has value than about <mark>who absorbs its costs</mark> and who controls the decisions that shape it.</blockquote>
+      <p>These overlaps suggest the positions look at the same evidence of strain and reach different conclusions from it, because each one starts with a different answer to who benefits from tourism and who pays for it.</p>
+      <p>The sources hint at a workable middle. Barcelona's combined tourist tax and limits on short-stay cruises keep visitors coming while asking them to cover more of what they cost <button class="cite" data-src="mekles">Mekles</button>. North Bali's community-run tourism <button class="cite" data-src="khamdevi">Khamdevi &amp; Bott</button> and a negotiation platform that seats residents beside investors <button class="cite" data-src="putra">Maha Putra et al.</button> show what it looks like when locals help set the terms. Tourism stays, within limits that the people who live with it help decide.</p>
+    </div>
+  </section>
+
+  <section class="section" id="sources">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Annotated bibliography</span>
+        <h2>Sources</h2>
+        <p>Every citation on this page links here. Open an entry to read the annotation.</p>
+      </div>
+      <div class="filters" role="group" aria-label="Filter sources">
+        <button class="chip" data-f="all" aria-pressed="true">All 5</button>
+        <button class="chip" data-f="barcelona" aria-pressed="false">Barcelona</button>
+        <button class="chip" data-f="bali" aria-pressed="false">Bali</button>
+        <button class="chip" data-f="scholarly" aria-pressed="false">Scholarly</button>
+        <button class="chip" data-f="journalism" aria-pressed="false">Journalism</button>
+      </div>
+      <ol class="bib" id="bib"></ol>
+
+      <div class="section-head" style="margin-top:72px;margin-bottom:20px">
+        <span class="eyebrow">Image credits</span>
+        <p style="font-size:1rem">All photographs come from Wikimedia Commons and are used under the licenses listed. They show the places discussed and are not taken from the cited sources.</p>
+      </div>
+      <ul class="credits" id="credits"></ul>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap"><span>Jacob Benson · ENGL 20803 · Fall 2026</span><span>Written analysis © the author. Photos © their creators, licensed as credited.</span></div>
+</footer>
+
+<dialog class="lb" id="lb" aria-label="Photo viewer">
+  <img id="lbimg" alt="">
+  <div class="cap"><div id="lbcap"></div><button class="x" id="lbx">Close ✕</button></div>
+</dialog>
+
+<script>
+const SOURCES={
+  gonzalez:{short:"González-Reverté & Soliguer-Guix",tags:["barcelona","scholarly"],
+    mla:'González-Reverté, Francesc, and Anna Soliguer-Guix. “Tourismification Narratives and the ‘Transformative Turn’ in Tourism: An Analysis Derived from the Spanish Press Debate on the Barcelona Tourism Model.” <i>European Journal of Cultural Studies</i>, vol. 25, no. 5, 2022, pp. 1324–43, <a href="https://doi.org/10.1177/13675494221084119" target="_blank" rel="noopener">https://doi.org/10.1177/13675494221084119</a>.',
+    note:["In this article, Francesc González-Reverté and Anna Soliguer-Guix argue that Spanish press coverage of Barcelona's tourism has shifted from a growth-based discourse to a more critical one, but it still treats tourism as a necessary and strategic part of the city. They analyze 2,742 news items published between 2008 and 2020 using discourse analysis, a method for studying how language shapes what a society treats as normal. They also draw on Foucault's theory of discourse.","Their key terms are tourismification, the process by which a city becomes more and more organized around tourism, as well as tourism-phobia, a term used in Spain for hostility toward tourism. They find three narrative axes: the local community's viewpoint, which frames mass tourism as a contested social issue; governance as the proposed solution; and tourism-phobia as a tool for politicizing the debate. The press, they conclude, avoids alternatives that call for a “transformative turn,” meaning a fundamental change in how tourism is organized.","In my final argument, I plan to use this article as supporting evidence of how Barcelona's public debate frames tourism, which backs my claim that tourism should stay but be managed more closely. I'll also use it as a counterpoint to activists who want deeper change, since it shows how far mainstream discourse is willing to go."]},
+  hughes:{short:"Hughes",tags:["barcelona","scholarly"],
+    mla:'Hughes, Neil. “‘Tourists Go Home’: Anti-Tourism Industry Protest in Barcelona.” <i>Social Movement Studies</i>, vol. 17, no. 4, 2018, pp. 471–77, <a href="https://doi.org/10.1080/14742837.2018.1468244" target="_blank" rel="noopener">https://doi.org/10.1080/14742837.2018.1468244</a>.',
+    note:["Neil Hughes argues that the 2017 wave of anti-tourism protests in Barcelona is best understood as both a continuation of and a change within the city's urban social movements, which are resident-led campaigns over city issues that have long opposed neoliberal urbanization, or city development driven by market forces. In this short profile, he looks at the at times violent protests against the effects of mass tourism that drew international attention in the summer of 2017.","He focuses on direct action, a form of protest that confronts its targets instead of lobbying officials, as practiced by the CUP, a Catalan pro-independence left party. Its actions targeted local businesses and foreign tourists and drew a mostly critical response from the wider anti-tourism movement. Hughes also ties the events to regional nationalism and to tourist apartments, which are flats rented to visitors instead of residents.","I plan to use Hughes as the main example of the resident and activist position, which I'll answer in my argument. His account shows that protest in Barcelona has a longer history than recent headlines suggest. It also helps me show that the resident position isn't uniform, since some people in the movement criticized confrontational tactics."]},
+  khamdevi:{short:"Khamdevi & Bott",tags:["bali","scholarly"],
+    mla:'Khamdevi, M., and H. Bott. “Rethinking Tourism: Bali’s Failure.” <i>IOP Conference Series: Earth and Environmental Science</i>, vol. 126, 2018, article 012171, <a href="https://doi.org/10.1088/1755-1315/126/1/012171" target="_blank" rel="noopener">https://doi.org/10.1088/1755-1315/126/1/012171</a>.',
+    note:["M. Khamdevi and H. Bott argue that tourism in Bali should be rethought because many Balinese consider it a failure even though the island is famous as a destination. They describe the negative effects of modernization in South Bali, in places such as Denpasar and Kuta. They also name the Benoa Bay reclamation project, a plan to build new land in the bay for leisure developments on a sacred ceremonial site, as the peak of the conflict that drew strong local protest. In contrast, they note community-run sustainable tourism initiatives in North Bali.","Using a qualitative approach, which interprets meaning and context instead of counting data, the authors reconsider how tourism is defined and conclude that Bali needs a more sustainable tourism grounded in local context.","I plan to use this source as supporting evidence and as my main window into Balinese residents' perspectives, since it shows tourism's costs at the community level. The contrast between South and North Bali will also help me describe what a balanced, locally guided tourism model might look like."]},
+  putra:{short:"Maha Putra et al.",tags:["bali","scholarly"],
+    mla:'Maha Putra, Nyoman Gede, et al. “Actors That Affect Place-Identity Transformation of a Traditional Settlement in the Age of Global Tourism: The Case of Sanur in Denpasar-Bali.” <i>Journal of Research in Architecture and Planning</i>, vol. 27, no. 2, 2019, pp. 7–18, <a href="https://doi.org/10.53700/jrap2722019_2" target="_blank" rel="noopener">https://doi.org/10.53700/jrap2722019_2</a>.',
+    note:["Nyoman Gede Maha Putra, Georgia Butina Watson, and Regina Mapua Lim argue that tourism has reshaped place-identity, the distinctive character and meanings that make a place recognizable to the people who live there, in the traditional Balinese area of Sanur and that protecting it takes negotiation among the actors involved.","Using urban morphology, the study of a settlement's geography and how it changes, along with qualitative interviews, they trace Sanur's shift from an agricultural village to a tourist destination. They note that tourism now outweighs farming as the main source of income and that agricultural land fell from eighty-one to twenty-two hectares between 1993 and 2009. Residents appreciate the income, which helps fund rituals, but they criticize development on rice fields and report little influence over decisions dominated by investors and the formal government. The authors propose a negotiation platform with four components covering cosmology, socio-political structures, physical development, and shared social experiences.","I plan to use this article as supporting evidence to show how tourism affects culture and land use in Bali at the neighborhood level and to support my argument that residents need a real voice in how tourism is managed. Its negotiation model will also shape how I describe what balance between tourism and local needs could look like."]},
+  mekles:{short:"Mekles",tags:["barcelona","journalism"],
+    mla:'Mekles, Jessica. “Furious Crowds Protest Sky-High Housing Costs and Mass Tourism in Major City.” <i>Fox News</i>, 14 Oct. 2026, <a href="https://www.foxnews.com/travel/furious-crowds-protest-sky-high-housing-mass-tourism-major-city" target="_blank" rel="noopener">www.foxnews.com/travel/furious-crowds-protest-sky-high-housing-mass-tourism-major-city</a>.',
+    note:["Jessica Mekles reports for Fox News that residents of Barcelona and other Spanish cities have taken to the streets in large numbers over housing costs they link to mass tourism and short-term vacation rentals, which are apartments converted from housing into visitor stays. The article cites the Barcelona Tourism Observatory for 26.1 million visitors to the city and region in 2025 and about $15.4 billion in direct tourism spending.","It also outlines the city's response, including a higher combined tourist tax from April 1 and restrictions on short-stay cruise tourism, meaning brief port visits by cruise passengers. Barcelona's commissioner for sustainable tourism says the city began rethinking tourism in 2017. A travel writer who recently moved to Barcelona describes crowded areas such as Las Ramblas and the Sagrada Familia while questioning how anyone should decide who may visit.","I plan to use this article as supporting evidence of Barcelona's current policy responses and visitor figures and to show how a mainstream American outlet presents the issue. It was published October 14, 2026, so it's my most current source, but because it's journalism instead of scholarship, I'll pair it with academic sources like Hughes when I make claims about causes."]}
+};
+const C=s=>`<button class="cite" data-src="${s}">${SOURCES[s].short}</button>`;
+const POSITIONS=[
+  {id:"residents",name:"Residents & activists",color:"var(--bcn)",at:90,
+   claim:"Tourism's costs land hardest on the people who live in popular destinations. They want large reductions or structural changes to how tourism works.",
+   facts:{Reasoning:"Links housing costs and crowding to visitor growth; neighborhood life suffers as a result.",Evidence:"Mostly lived experience and public demonstrations, sometimes direct action.",Audience:"Local officials and other residents.",Values:"Affordable housing and a sense of belonging."},
+   more:[`Hughes stands in for this position. He treats Barcelona's summer 2017 protests, which targeted tourists and local businesses, as a mix of continuity and change in urban social movements that have long resisted market-driven city development ${C("hughes")}.`,`Khamdevi and Bott carry the same stance to Bali, where they report that most residents consider tourism a failure and protested the Benoa Bay reclamation project ${C("khamdevi")}.`],
+   quote:["continuity and change","Hughes, on Barcelona's 2017 protests","hughes"]},
+  {id:"government",name:"Governments & policymakers",color:"var(--muted)",at:52,
+   claim:"Tourism should be steered with rules instead of ended. Regulation and taxes can cut down tourism's harms while keeping its benefits.",
+   facts:{Reasoning:"Regulation and taxes can reduce harms and keep benefits.",Evidence:"Visitor data and tax structures.",Audience:"Voters and industry.",Values:"Economic stability and public order."},
+   more:[`Barcelona's policy moves show this position: a combined city surcharge and Catalan tourist tax starting April 1, and plans to restrict short-stay cruise tourism ${C("mekles")}.`,`Across 2,742 Spanish news items, governance shows up as the answer to tourismification, the process by which a city becomes more and more organized around tourism ${C("gonzalez")}.`],
+   quote:["Not one tourist more","Barcelona's sustainable tourism commissioner, qtd. in Mekles","mekles"]},
+  {id:"economy",name:"Tourism economy & visitors",color:"var(--sun)",at:8,
+   claim:"Tourism's economic benefits are large and hard to replace, so it should continue.",
+   facts:{Reasoning:"Jobs and local business income.",Evidence:"Visitor counts and spending estimates.",Audience:"Policymakers, investors, and travelers.",Values:"Economic opportunity and the freedom to explore."},
+   more:[`Mekles cites the Barcelona Tourism Observatory for 26.1 million visitors and roughly $15.4 billion in direct spending ${C("mekles")}.`,`In Bali, tourism now outweighs farming as the main source of income, and Sanur residents partly welcome it because the income funds rituals ${C("putra")}. Both sources treat visitor spending as the starting point for judging tourism.`],
+   quote:null},
+  {id:"stewards",name:"Cultural & environmental stewards",color:"var(--bali)",at:70,
+   claim:"Tourism has to be shaped to protect land, water, ritual, and the identity of host communities.",
+   facts:{Reasoning:"Development driven by visitor demand wears away what makes a place distinctive.",Evidence:"Land-use data and community interviews.",Audience:"Planners, academics, and local communities.",Values:"Tradition and ecological harmony."},
+   more:[`Maha Putra et al. fit this position through Sanur, documenting farmland falling from eighty-one to twenty-two hectares between 1993 and 2009 ${C("putra")}.`,`Khamdevi and Bott add the sacred Benoa Bay site and community-run sustainable tourism in North Bali ${C("khamdevi")}.`],
+   quote:["should not compromise the preservation of natural resources and the rituals","Maha Putra et al., on adapting to global tourism","putra"]}
+];
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+
+// positions explorer
+const tabs=$("#tabs"), pins=$("#pins"), panel=$("#panel");
+POSITIONS.forEach((p,i)=>{
+  tabs.insertAdjacentHTML("beforeend",`<button class="tab" role="tab" id="tab-${p.id}" aria-selected="false" data-i="${i}">${p.name}</button>`);
+  pins.insertAdjacentHTML("beforeend",`<button class="pin" data-i="${i}" style="left:${p.at}%;color:${p.color}" tabindex="-1"><span>${p.name.split(" &")[0]}</span></button>`);
+});
+function show(i){
+  const p=POSITIONS[i];
+  $$(".tab",tabs).forEach((t,j)=>t.setAttribute("aria-selected",j===i));
+  $$(".pin",pins).forEach((t,j)=>t.classList.toggle("on",j===i));
+  panel.setAttribute("aria-labelledby","tab-"+p.id);
+  panel.innerHTML=`<div class="panel"><div><span class="eyebrow" style="color:${p.color}">Position ${i+1} of 4</span><h3>${p.name}</h3><p class="claim">${p.claim}</p>
+    ${p.quote?`<blockquote class="q">“${p.quote[0]}”<footer>${p.quote[1]} ${C(p.quote[2])}</footer></blockquote>`:""}
+    <div class="more">${p.more.map(m=>`<p>${m}</p>`).join("")}</div></div>
+    <dl class="facts">${Object.entries(p.facts).map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl></div>`;
+}
+tabs.addEventListener("click",e=>{const b=e.target.closest(".tab");if(b)show(+b.dataset.i)});
+tabs.addEventListener("keydown",e=>{if(!["ArrowLeft","ArrowRight"].includes(e.key))return;const t=$$(".tab",tabs),c=t.indexOf(document.activeElement);const n=(c+(e.key==="ArrowRight"?1:-1)+t.length)%t.length;t[n].focus();show(n)});
+pins.addEventListener("click",e=>{const b=e.target.closest(".pin");if(b)show(+b.dataset.i)});
+show(0);
+
+// matrix highlight
+const mchips=$("#mchips");
+POSITIONS.forEach((p,i)=>mchips.insertAdjacentHTML("beforeend",`<button class="chip" aria-pressed="false" data-c="${i+2}">${p.name.split(" &")[0]}</button> `));
+mchips.addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;const on=b.getAttribute("aria-pressed")!=="true";
+  $$(".chip",mchips).forEach(c=>c.setAttribute("aria-pressed","false"));b.setAttribute("aria-pressed",on);
+  $$("#matrix td").forEach(td=>td.classList.toggle("hl",on&&td.cellIndex+1===+b.dataset.c))});
+
+// bibliography
+const bib=$("#bib");
+Object.entries(SOURCES).forEach(([k,s])=>bib.insertAdjacentHTML("beforeend",`<li id="src-${k}" data-tags="${s.tags.join(" ")}"><details><summary><div><div class="mla">${s.mla}</div><div class="tags">${s.tags.map(t=>`<span class="tag ${t==="barcelona"?"bcn":t==="bali"?"bali":""}">${t}</span>`).join("")}</div></div><span class="plus"></span></summary><div class="note">${s.note.map(n=>`<p>${n}</p>`).join("")}</div></details></li>`));
+$$(".bib summary a").forEach(a=>a.addEventListener("click",e=>e.stopPropagation()));
+$(".filters").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;$$(".filters .chip").forEach(c=>c.setAttribute("aria-pressed",c===b));
+  $$("#bib li").forEach(li=>li.hidden=b.dataset.f!=="all"&&!li.dataset.tags.includes(b.dataset.f))});
+
+// citation popovers
+let pop=null;
+function closePop(){pop?.remove();pop=null}
+document.addEventListener("click",e=>{
+  const c=e.target.closest(".cite");
+  if(!c){if(!e.target.closest(".pop"))closePop();return}
+  e.preventDefault();const k=c.dataset.src,s=SOURCES[k];closePop();
+  pop=document.createElement("div");pop.className="pop";pop.setAttribute("role","dialog");
+  pop.innerHTML=`<span class="eyebrow">Source</span><div>${s.mla}</div><p style="margin-top:10px"><a href="#src-${k}" data-jump="${k}">Read the annotation →</a></p>`;
+  document.body.appendChild(pop);
+  const r=c.getBoundingClientRect(),w=pop.offsetWidth;
+  pop.style.left=Math.max(16,Math.min(scrollX+r.left,scrollX+innerWidth-w-16))+"px";
+  pop.style.top=(scrollY+r.bottom+8)+"px";
+  pop.querySelector("[data-jump]").addEventListener("click",ev=>{ev.preventDefault();closePop();jump(k)});
+});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closePop()});
+function jump(k){const li=$("#src-"+k);$$(".filters .chip")[0].click();li.querySelector("details").open=true;li.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth",block:"center"});li.classList.add("flash");setTimeout(()=>li.classList.remove("flash"),1800)}
+
+// photo credits + lightbox
+const PHOTOS={
+  hero:["Aerial view of Barcelona at evening","M McBey","CC BY 2.0","Evening_light_over_Barcelona.jpg"],
+  sagrada:["Sagrada Família, Barcelona","Canaan","CC BY-SA 4.0","SF_maig_2_cropped.jpg"],
+  rambla:["La Rambla from the Columbus monument","Ralf Roletschek","GFDL 1.2","15-10-27-Vista_des_de_l%27est%C3%A0tua_de_Colom_a_Barcelona-WMA_2791.jpg"],
+  guell:["Park Güell, Barcelona","essetefano","CC BY 3.0","Parc_guell_-_panoramio.jpg"],
+  cruise:["MV Arcadia at the Port of Barcelona","Ank Kumar","CC BY-SA 4.0","2014-_MV_Arcadia_Cruise_Ship,_Port_of_Barcelona,_Spain_(_Ank_Kumar_)_05.jpg"],
+  barceloneta:["Barceloneta beach","Otto Normalverbraucher","CC BY-SA 2.0 AT","Barceloneta_2007.jpg"],
+  jatiluwih:["Rice fields at Jatiluwih, Bali","Paxson Woelber","CC BY-SA 4.0","Rice_fields_at_Jatiluwih._Bali,_Indonesia.JPG"],
+  besakih:["Pura Besakih, Bali","CEphoto, Uwe Aranas","CC BY-SA 3.0","Besakih_Bali_Indonesia_Pura-Besakih-02.jpg"],
+  sanur:["Morning at Sanur Beach, Bali","Danangtrihartanto","CC BY-SA 4.0","Morning_in_Sanur_Beach,_Bali.jpg"],
+  tanahlot:["Tanah Lot temple, Bali","Grayswoodsurrey","CC BY-SA 4.0","TanahLot_2014.JPG"],
+  ubud:["Ubud, Bali","Jorge Franganillo","CC BY 2.0","Ubud_(49818456887).jpg"]
+};
+const url=f=>"https://commons.wikimedia.org/wiki/File:"+f;
+$("#credits").innerHTML=Object.values(PHOTOS).map(([t,a,l,f])=>`<li><a href="${url(f)}" target="_blank" rel="noopener">${t}</a><br>${a} · ${l}</li>`).join("");
+const lb=$("#lb");
+document.addEventListener("click",e=>{const b=e.target.closest("[data-lb]");if(!b)return;const k=b.dataset.lb,[t,a,l,f]=PHOTOS[k];
+  $("#lbimg").src=`img/${k}.jpg`;$("#lbimg").alt=b.querySelector("img").alt||t;
+  $("#lbcap").innerHTML=`${t}<small>Photo: ${a} · <a href="${url(f)}" target="_blank" rel="noopener">${l}</a> · Wikimedia Commons</small>`;lb.showModal()});
+$("#lbx").onclick=()=>lb.close();
+lb.addEventListener("click",e=>{if(e.target===lb)lb.close()});
+
+// scroll: progress bar, active nav, chart reveal
+const prog=$("#progress"),links=$$(".nav ul a"),secs=links.map(a=>$(a.getAttribute("href")));
+addEventListener("scroll",()=>{const h=document.documentElement;prog.style.transform=`scaleX(${h.scrollTop/(h.scrollHeight-h.clientHeight||1)})`;
+  let cur=-1;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<120)cur=i});links.forEach((a,i)=>a.classList.toggle("on",i===cur))},{passive:true});
+const chart=$("#chart");
+if("IntersectionObserver" in window){chart.classList.remove("seen");new IntersectionObserver((es,o)=>es.forEach(en=>{if(en.isIntersecting){chart.classList.add("seen");o.disconnect()}}),{threshold:.4}).observe(chart)}
+</script>
+
+</body>
+</html>
