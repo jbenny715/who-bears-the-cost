@@ -164,7 +164,7 @@ blockquote.q footer{margin-top:8px;font:500 .75rem var(--mono);font-style:normal
 /* matrix */
 .agree{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:40px}
 .agree div{padding:22px;border-top:3px solid var(--bali);background:var(--card);border-radius:0 0 12px 12px;display:grid;gap:8px}
-.agree h4{font-size:1.15rem}
+.agree h3{font-size:1.15rem}
 .agree p{font-size:1rem;color:var(--muted)}
 @media (max-width:860px){.agree{grid-template-columns:1fr}}
 .table-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--card)}
@@ -180,7 +180,7 @@ table.m td.hl{background:var(--sun-soft)}
 /* conclusion */
 .closing{background:var(--ink);color:var(--paper)}
 .closing .wrap{display:grid;gap:28px}
-.closing .eyebrow{color:color-mix(in srgb,var(--paper) 65%,transparent)}
+.closing .eyebrow{margin:0;color:color-mix(in srgb,var(--paper) 65%,transparent)}
 .closing blockquote{margin:0;font:600 clamp(1.5rem,3.4vw,2.4rem)/1.2 var(--display);letter-spacing:-.02em;max-width:22ch;text-wrap:balance}
 .closing blockquote mark{background:none;color:var(--sun)}
 .closing p{max-width:var(--measure);color:color-mix(in srgb,var(--paper) 78%,transparent)}
@@ -220,7 +220,7 @@ details[open] .plus::before{content:"Hide note"} details:not([open]) .plus::befo
 @media (max-width:900px){.place-body{grid-template-columns:1fr}.numbers{position:static}}
 .keys{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:36px}
 .keys>div{padding:18px 20px;background:var(--card);border:1px solid var(--line);border-radius:12px}
-.keys h4{font-size:1.05rem;margin-bottom:10px}
+.keys h3{font-size:1.05rem;margin-bottom:10px}
 .keys .cite,.numbers .cite{white-space:normal}
 .keys ul{margin:0;padding-left:1.1em;display:grid;gap:8px;color:var(--ink);font-size:.95rem;line-height:1.45}
 @media (max-width:960px){.keys{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -241,6 +241,7 @@ details[open] .plus::before{content:"Hide note"} details:not([open]) .plus::befo
 .report{max-width:72ch;padding:clamp(22px,4vw,40px);background:var(--card);border:1px solid var(--line);border-radius:14px}
 .report b{font-family:var(--display)}
 .pop .cred{margin-top:8px;color:var(--muted);font-style:italic}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .credits{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px 28px;margin:0;padding:0;list-style:none;font:400 .92rem/1.5 var(--body);color:var(--muted)}
 .credits a{color:var(--ink)}
 footer.site{border-top:1px solid var(--line);padding-block:36px;font:400 .92rem var(--body);color:var(--muted)}
@@ -266,7 +267,7 @@ footer.site .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:spac
 </nav>
 
 <header class="hero" id="top">
-  <img src="img/hero.jpg" alt="Aerial view of Barcelona at sunset, with the port in the foreground and the Eixample grid stretching to the hills" fetchpriority="high">
+  <img src="img/hero-800.webp" srcset="img/hero-800.webp 800w, img/hero-1600.webp 1600w" sizes="100vw" width="1800" height="840" decoding="async" alt="Aerial view of Barcelona at sunset, with the port in the foreground and the Eixample grid stretching to the hills" fetchpriority="high">
   <div class="wrap">
     <span class="eyebrow">Barcelona &amp; Bali</span>
     <h1>Who bears the <em>cost</em> of tourism?</h1>
@@ -278,7 +279,7 @@ footer.site .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:spac
 
 <main>
   <div class="wrap">
-    <div class="stats" aria-label="Key figures">
+    <div class="stats" role="group" aria-label="Key figures">
       <div class="stat"><b class="bcn">26.1M</b><span>visitors to Barcelona and its region in 2025 <button class="cite" data-src="mekles">Mekles</button></span></div>
       <div class="stat"><b class="bcn">$15.4B</b><span>in direct tourism spending in Barcelona <button class="cite" data-src="mekles">Mekles</button></span></div>
       <div class="stat"><b class="bali">81 → 22</b><span>hectares of farmland left in Sanur, Bali, 1993 to 2009 <button class="cite" data-src="putra">Maha Putra et al.</button></span></div>
@@ -286,7 +287,8 @@ footer.site .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:spac
     </div>
   </div>
 
-  <section class="section" id="intro">
+  <section class="section" id="intro" aria-labelledby="intro-h">
+    <h2 id="intro-h" class="sr-only">Introduction</h2>
     <div class="wrap intro">
       <div class="prose">
         <p>Travel has become one of the world's biggest industries, and Barcelona, Spain, and Bali, Indonesia, show the debate over its limits clearly. Barcelona and the region around it welcomed 26.1 million visitors in 2025, who spent roughly $15.4 billion, according to the Barcelona Tourism Observatory figures that Fox News editor Jessica Mekles reports <button class="cite" data-src="mekles">Mekles</button>. That money comes with pressure. In October 2026, hundreds of thousands of people marched in Barcelona, Madrid, and other Spanish cities over housing costs they link to mass tourism and short-term vacation rentals <button class="cite" data-src="mekles">Mekles</button>. Barcelona's mayor says rents there rose 68 percent in ten years <button class="cite" data-src="rtHousing">Reuters, “Barcelona to Ban”</button>. In Sanur, a traditional village on Bali's south coast, farmland shrank from 81 to 22 hectares between 1993 and 2009 as tourism replaced farming as the main source of income <button class="cite" data-src="putra">Maha Putra et al.</button>. Even Barcelona's own sustainable tourism commissioner now sums up the city's message as “Not one tourist more” <button class="cite" data-src="mekles">qtd. in Mekles</button>.</p>
@@ -335,15 +337,15 @@ footer.site .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:spac
             <div><dt>Sept. 2026</dt><dd>Barcelona finalized plans to restrict short-stay cruise tourism, meaning brief port visits by cruise passengers</dd></div>
             <div><dt>7 → 5</dt><dd>cruise terminals at the port, cut between 2026 and 2030 <button class="cite" data-src="council">Barcelona City Council</button></dd></div>
             <div><dt>10,101</dt><dd>short-term rental licenses to be scrapped by November 2028 <button class="cite" data-src="rtHousing">Reuters, “Barcelona to Ban”</button></dd></div>
-            <p class="numbers-src">Unmarked figures: <button class="cite" data-src="mekles">Mekles</button></p>
+            <div><dt class="sr-only">Source</dt><dd class="numbers-src">Unmarked figures: <button class="cite" data-src="mekles">Mekles</button></dd></div>
           </dl>
         </div>
         <div class="gallery">
-          <figure class="big"><button data-lb="sagrada"><img src="img/sagrada.jpg" alt="The Sagrada Família basilica towers against a blue sky" loading="lazy"></button><figcaption><b>Sagrada Família</b>One of the crowded areas a travel writer describes <span>(Mekles)</span></figcaption></figure>
-          <figure class="tall"><button data-lb="rambla"><img src="img/rambla.jpg" alt="View down La Rambla from the Columbus monument, the tree-lined boulevard full of people" loading="lazy"></button><figcaption><b>La Rambla</b>Another crowded area named in the same report <span>(Mekles)</span></figcaption></figure>
-          <figure><button data-lb="guell"><img src="img/guell.jpg" alt="Visitors on the mosaic terrace of Park Güell above the city" loading="lazy"></button><figcaption><b>Park Güell</b>Gaudí's hilltop park</figcaption></figure>
-          <figure><button data-lb="cruise"><img src="img/cruise.jpg" alt="A large cruise ship docked at the Port of Barcelona" loading="lazy"></button><figcaption><b>Port of Barcelona</b>Short-stay cruise visits face a surcharge and new limits</figcaption></figure>
-          <figure><button data-lb="barceloneta"><img src="img/barceloneta.jpg" alt="Barceloneta beach with sunbathers and apartment blocks behind" loading="lazy"></button><figcaption><b>Barceloneta</b>The city's busiest beach</figcaption></figure>
+          <figure class="big"><button data-lb="sagrada"><img src="img/sagrada-800.webp" srcset="img/sagrada-800.webp 800w, img/sagrada-1600.webp 1600w" sizes="(max-width: 760px) 100vw, 760px" width="1227" height="1786" decoding="async" alt="The Sagrada Família basilica towers against a blue sky" loading="lazy"></button><figcaption><b>Sagrada Família</b>One of the crowded areas a travel writer describes <span>(Mekles)</span></figcaption></figure>
+          <figure class="tall"><button data-lb="rambla"><img src="img/rambla-800.webp" srcset="img/rambla-800.webp 800w, img/rambla-1600.webp 1600w" sizes="(max-width: 760px) 50vw, 380px" width="1202" height="1800" decoding="async" alt="View down La Rambla from the Columbus monument, the tree-lined boulevard full of people" loading="lazy"></button><figcaption><b>La Rambla</b>Another crowded area named in the same report <span>(Mekles)</span></figcaption></figure>
+          <figure><button data-lb="guell"><img src="img/guell-800.webp" srcset="img/guell-800.webp 800w, img/guell-1600.webp 1600w" sizes="(max-width: 760px) 50vw, 380px" width="1800" height="1350" decoding="async" alt="Visitors on the mosaic terrace of Park Güell above the city" loading="lazy"></button><figcaption><b>Park Güell</b>Gaudí's hilltop park</figcaption></figure>
+          <figure><button data-lb="cruise"><img src="img/cruise-800.webp" srcset="img/cruise-800.webp 800w, img/cruise-1600.webp 1600w" sizes="(max-width: 760px) 50vw, 380px" width="1800" height="1200" decoding="async" alt="A large cruise ship docked at the Port of Barcelona" loading="lazy"></button><figcaption><b>Port of Barcelona</b>Short-stay cruise visits face a surcharge and new limits</figcaption></figure>
+          <figure><button data-lb="barceloneta"><img src="img/barceloneta-800.webp" srcset="img/barceloneta-800.webp 800w, img/barceloneta-1600.webp 1600w" sizes="(max-width: 760px) 50vw, 380px" width="1800" height="1350" decoding="async" alt="Barceloneta beach with sunbathers and apartment blocks behind" loading="lazy"></button><figcaption><b>Barceloneta</b>The city's busiest beach</figcaption></figure>
         </div>
       </article>
 
@@ -364,11 +366,11 @@ footer.site .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:spac
           </dl>
         </div>
         <div class="gallery">
-          <figure class="big"><button data-lb="jatiluwih"><img src="img/jatiluwih.jpg" alt="Terraced green rice fields at Jatiluwih, Bali, with palm trees and mountains" loading="lazy"></button><figcaption><b>Rice terraces at Jatiluwih</b>In Sanur, farmland like this fell from 81 to 22 hectares <span>(Maha Putra et al.)</span></figcaption></figure>
-          <figure class="tall"><button data-lb="besakih"><img src="img/besakih.jpg" alt="The tiered shrines of Pura Besakih, Bali's mother temple, on a mountainside" loading="lazy"></button><figcaption><b>Pura Besakih</b>Ritual life that tourism income helps fund</figcaption></figure>
-          <figure><button data-lb="sanur"><img src="img/sanur.jpg" alt="Morning light over Sanur Beach with traditional boats on the water" loading="lazy"></button><figcaption><b>Sanur Beach</b>A farming village turned destination</figcaption></figure>
-          <figure><button data-lb="tanahlot"><img src="img/tanahlot.jpg" alt="Tanah Lot sea temple on its rock island at sunset, with visitors on the shore" loading="lazy"></button><figcaption><b>Tanah Lot</b>Sacred sites draw both worshippers and visitors</figcaption></figure>
-          <figure><button data-lb="ubud"><img src="img/ubud.jpg" alt="A street in Ubud lined with shops and visitors" loading="lazy"></button><figcaption><b>Ubud</b>One of the South Bali areas reshaped by modernization <span>(Khamdevi &amp; Bott)</span></figcaption></figure>
+          <figure class="big"><button data-lb="jatiluwih"><img src="img/jatiluwih-800.webp" srcset="img/jatiluwih-800.webp 800w, img/jatiluwih-1600.webp 1600w" sizes="(max-width: 760px) 100vw, 760px" width="1800" height="1200" decoding="async" alt="Terraced green rice fields at Jatiluwih, Bali, with palm trees and mountains" loading="lazy"></button><figcaption><b>Rice terraces at Jatiluwih</b>In Sanur, farmland like this fell from 81 to 22 hectares <span>(Maha Putra et al.)</span></figcaption></figure>
+          <figure class="tall"><button data-lb="besakih"><img src="img/besakih-800.webp" srcset="img/besakih-800.webp 800w, img/besakih-1600.webp 1600w" sizes="(max-width: 760px) 50vw, 380px" width="1800" height="1200" decoding="async" alt="The tiered shrines of Pura Besakih, Bali's mother temple, on a mountainside" loading="lazy"></button><figcaption><b>Pura Besakih</b>Ritual life that tourism income helps fund</figcaption></figure>
+          <figure><button data-lb="sanur"><img src="img/sanur-800.webp" srcset="img/sanur-800.webp 800w, img/sanur-1600.webp 1600w" sizes="(max-width: 760px) 50vw, 380px" width="1800" height="1350" decoding="async" alt="Morning light over Sanur Beach with traditional boats on the water" loading="lazy"></button><figcaption><b>Sanur Beach</b>A farming village turned destination</figcaption></figure>
+          <figure><button data-lb="tanahlot"><img src="img/tanahlot-800.webp" srcset="img/tanahlot-800.webp 800w, img/tanahlot-1600.webp 1600w" sizes="(max-width: 760px) 50vw, 380px" width="1800" height="1200" decoding="async" alt="Tanah Lot sea temple on its rock island at sunset, with visitors on the shore" loading="lazy"></button><figcaption><b>Tanah Lot</b>Sacred sites draw both worshippers and visitors</figcaption></figure>
+          <figure><button data-lb="ubud"><img src="img/ubud-800.webp" srcset="img/ubud-800.webp 800w, img/ubud-1600.webp 1600w" sizes="(max-width: 760px) 50vw, 380px" width="1800" height="1200" decoding="async" alt="A street in Ubud lined with shops and visitors" loading="lazy"></button><figcaption><b>Ubud</b>One of the South Bali areas reshaped by modernization <span>(Khamdevi &amp; Bott)</span></figcaption></figure>
         </div>
       </article>
     </div>
@@ -431,16 +433,16 @@ footer.site .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:spac
         <h2>They agree more on the problem than on the fix</h2>
       </div>
       <div class="agree">
-        <div><h4>Gains and strain</h4><p>All four positions acknowledge that tourism brings economic gains along with three kinds of strain: economic (rents and housing), cultural (sacred sites and traditional buildings), and environmental (lost farmland).</p></div>
-        <div><h4>Pressure on places</h4><p>Three describe pressure on housing, land, or public space. The economic position weighs that pressure against income.</p></div>
-        <div><h4>Who decides</h4><p>Stewards and residents want a bigger say, while governments present regulation as an answer to resident concerns.</p></div>
+        <div><h3>Gains and strain</h3><p>All four positions acknowledge that tourism brings economic gains along with three kinds of strain: economic (rents and housing), cultural (sacred sites and traditional buildings), and environmental (lost farmland).</p></div>
+        <div><h3>Pressure on places</h3><p>Three describe pressure on housing, land, or public space. The economic position weighs that pressure against income.</p></div>
+        <div><h3>Who decides</h3><p>Stewards and residents want a bigger say, while governments present regulation as an answer to resident concerns.</p></div>
       </div>
 
       <div class="keys">
-        <div class="bcn"><h4>Residents &amp; activists</h4><ul><li>Barcelona's 2017 direct-action protests <button class="cite" data-src="hughes">Hughes</button></li><li>June 2025 water-pistol protests <button class="cite" data-src="ap">Associated Press</button></li><li>October 2026 housing marches across Spain <button class="cite" data-src="mekles">Mekles</button></li><li>Benoa Bay protests in Bali <button class="cite" data-src="khamdevi">Khamdevi &amp; Bott</button></li></ul></div>
-        <div><h4>Governments</h4><ul><li>Hotel tax doubled to €10–15 a night in April 2026 <button class="cite" data-src="rtTax">Reuters, “Barcelona Doubles”</button></li><li>10,101 rental licenses to end by 2028 <button class="cite" data-src="rtHousing">Reuters, “Barcelona to Ban”</button></li><li>Cruise surcharge up to $27 a day and short-stay cruise limits <button class="cite" data-src="mekles">Mekles</button></li><li>Governance as the press's favored fix <button class="cite" data-src="gonzalez">González-Reverté &amp; Soliguer-Guix</button></li></ul></div>
-        <div style="color:var(--sun)"><h4>Tourism economy</h4><ul><li>26.1 million visitors and $15.4 billion spent <button class="cite" data-src="mekles">Mekles</button></li><li>Tourism treated as strategic for Barcelona <button class="cite" data-src="gonzalez">González-Reverté &amp; Soliguer-Guix</button></li><li>Tourism replacing farming in Sanur <button class="cite" data-src="putra">Maha Putra et al.</button></li></ul></div>
-        <div class="bali"><h4>Stewards</h4><ul><li>Sanur farmland down from 81 to 22 ha <button class="cite" data-src="putra">Maha Putra et al.</button></li><li>Melasti beach closed by a tourist attraction <button class="cite" data-src="khamdevi">Khamdevi &amp; Bott</button></li><li>Sacred site threatened at Benoa Bay <button class="cite" data-src="khamdevi">Khamdevi &amp; Bott</button></li><li>Community-run tourism in North Bali <button class="cite" data-src="khamdevi">Khamdevi &amp; Bott</button></li></ul></div>
+        <div class="bcn"><h3>Residents &amp; activists</h3><ul><li>Barcelona's 2017 direct-action protests <button class="cite" data-src="hughes">Hughes</button></li><li>June 2025 water-pistol protests <button class="cite" data-src="ap">Associated Press</button></li><li>October 2026 housing marches across Spain <button class="cite" data-src="mekles">Mekles</button></li><li>Benoa Bay protests in Bali <button class="cite" data-src="khamdevi">Khamdevi &amp; Bott</button></li></ul></div>
+        <div><h3>Governments</h3><ul><li>Hotel tax doubled to €10–15 a night in April 2026 <button class="cite" data-src="rtTax">Reuters, “Barcelona Doubles”</button></li><li>10,101 rental licenses to end by 2028 <button class="cite" data-src="rtHousing">Reuters, “Barcelona to Ban”</button></li><li>Cruise surcharge up to $27 a day and short-stay cruise limits <button class="cite" data-src="mekles">Mekles</button></li><li>Governance as the press's favored fix <button class="cite" data-src="gonzalez">González-Reverté &amp; Soliguer-Guix</button></li></ul></div>
+        <div style="color:var(--sun)"><h3>Tourism economy</h3><ul><li>26.1 million visitors and $15.4 billion spent <button class="cite" data-src="mekles">Mekles</button></li><li>Tourism treated as strategic for Barcelona <button class="cite" data-src="gonzalez">González-Reverté &amp; Soliguer-Guix</button></li><li>Tourism replacing farming in Sanur <button class="cite" data-src="putra">Maha Putra et al.</button></li></ul></div>
+        <div class="bali"><h3>Stewards</h3><ul><li>Sanur farmland down from 81 to 22 ha <button class="cite" data-src="putra">Maha Putra et al.</button></li><li>Melasti beach closed by a tourist attraction <button class="cite" data-src="khamdevi">Khamdevi &amp; Bott</button></li><li>Sacred site threatened at Benoa Bay <button class="cite" data-src="khamdevi">Khamdevi &amp; Bott</button></li><li>Community-run tourism in North Bali <button class="cite" data-src="khamdevi">Khamdevi &amp; Bott</button></li></ul></div>
       </div>
 
       <p class="table-note"><b>How to read the table:</b> <i>Scale</i> means how much each position wants the amount of tourism to change, from keeping it as it is to cutting it sharply. <i>Process</i> means the method each one uses to push for that change. <i>Values</i> are what each position protects first.</p>
@@ -485,9 +487,9 @@ footer.site .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:spac
     </div>
   </section>
 
-  <section class="section closing">
+  <section class="section closing" aria-labelledby="takeaway-h">
     <div class="wrap">
-      <span class="eyebrow">The takeaway</span>
+      <h2 class="eyebrow" id="takeaway-h">The takeaway</h2>
       <blockquote>A debate that's less about whether tourism has value than about <mark>who absorbs its costs</mark> and who controls the decisions that shape it.</blockquote>
       <p>The four positions look at the same evidence of economic, cultural, and environmental strain and reach different conclusions, because each starts with a different answer to who benefits from tourism and who pays for it. The sources point to a workable middle: tourism stays, within limits that the people who live with it help decide. In practice, those limits look like this:</p>
       <ul class="terms">
@@ -549,7 +551,7 @@ footer.site .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:spac
 </footer>
 
 <dialog class="lb" id="lb" aria-label="Photo viewer">
-  <img id="lbimg" alt="">
+  <img id="lbimg" alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==">
   <div class="cap"><div id="lbcap"></div><button class="x" id="lbx">Close ✕</button></div>
 </dialog>
 
@@ -693,15 +695,16 @@ const url=f=>"https://commons.wikimedia.org/wiki/File:"+f;
 $("#credits").innerHTML=Object.values(PHOTOS).map(([t,a,l,f])=>`<li><a href="${url(f)}" target="_blank" rel="noopener">${t}</a><br>${a} · ${l}</li>`).join("");
 const lb=$("#lb");
 document.addEventListener("click",e=>{const b=e.target.closest("[data-lb]");if(!b)return;const k=b.dataset.lb,[t,a,l,f]=PHOTOS[k];
-  $("#lbimg").src=`img/${k}.jpg`;$("#lbimg").alt=b.querySelector("img").alt||t;
+  $("#lbimg").src=`img/${k}-1600.webp`;$("#lbimg").alt=b.querySelector("img").alt||t;
   $("#lbcap").innerHTML=`${t}<small>Photo: ${a} · <a href="${url(f)}" target="_blank" rel="noopener">${l}</a> · Wikimedia Commons</small>`;lb.showModal()});
 $("#lbx").onclick=()=>lb.close();
 lb.addEventListener("click",e=>{if(e.target===lb)lb.close()});
 
 // scroll: progress bar, active nav, chart reveal
 const prog=$("#progress"),links=$$(".nav ul a"),secs=links.map(a=>$(a.getAttribute("href")));
-addEventListener("scroll",()=>{const h=document.documentElement;prog.style.transform=`scaleX(${h.scrollTop/(h.scrollHeight-h.clientHeight||1)})`;
-  let cur=-1;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<120)cur=i});links.forEach((a,i)=>a.classList.toggle("on",i===cur))},{passive:true});
+let ticking=false;
+addEventListener("scroll",()=>{if(ticking)return;ticking=true;requestAnimationFrame(()=>{ticking=false;const h=document.documentElement;prog.style.transform=`scaleX(${h.scrollTop/(h.scrollHeight-h.clientHeight||1)})`;
+  let cur=-1;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<120)cur=i});links.forEach((a,i)=>a.classList.toggle("on",i===cur))})},{passive:true});
 const chart=$("#chart");
 if("IntersectionObserver" in window){chart.classList.remove("seen");new IntersectionObserver((es,o)=>es.forEach(en=>{if(en.isIntersecting){chart.classList.add("seen");o.disconnect()}}),{threshold:.4}).observe(chart)}
 </script>
