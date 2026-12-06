@@ -82,7 +82,7 @@ a{color:inherit}
 .cite:hover{text-decoration:underline}
 .pop{position:absolute;z-index:40;max-width:min(420px,calc(100vw - 32px));background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:14px 16px;box-shadow:0 12px 40px rgba(0,0,0,.18);font:400 .9rem/1.5 var(--body)}
 .pop .eyebrow{display:block;margin-bottom:6px}
-.cite{font-family:var(--body)!important;font-style:italic;font-size:.85em!important;letter-spacing:0!important}
+.cite{font-family:var(--body)!important;font-style:normal;font-size:.85em!important;letter-spacing:0!important}
 .pop a{color:var(--bcn)}
 
 /* intro */
@@ -197,8 +197,8 @@ table.m td.hl{background:var(--sun-soft)}
 .bib .mla{padding-left:2em;text-indent:-2em;font-size:1rem;line-height:1.55}
 .bib .mla a{color:var(--bcn);overflow-wrap:anywhere}
 .bib .tags{display:flex;gap:6px;margin-top:10px;padding-left:2em;flex-wrap:wrap}
-.tag{font:italic 400 .85rem var(--body);padding:3px 8px;border-radius:4px;border:1px solid currentColor}
-.plus{font:italic 400 .9rem var(--body);color:var(--muted);white-space:nowrap;padding-top:4px}
+.tag{font:400 .85rem var(--body);padding:3px 8px;border-radius:4px;border:1px solid currentColor}
+.plus{font:400 .9rem var(--body);color:var(--muted);white-space:nowrap;padding-top:4px}
 details[open] .plus::before{content:"Hide note"} details:not([open]) .plus::before{content:"Read note"}
 .bib .note{padding:0 22px 22px calc(22px + 2em);display:grid;gap:12px;color:var(--muted);font-size:1rem;max-width:calc(var(--measure) + 4em)}
 @media (max-width:600px){
@@ -207,6 +207,40 @@ details[open] .plus::before{content:"Hide note"} details:not([open]) .plus::befo
   .bib .note{padding:0 18px 18px}
   .nav ul a{padding:8px 7px;font-size:.92rem}
 }
+/* revision additions */
+.issues,.terms{margin:0;padding-left:1.2em;display:grid;gap:8px}
+.terms li::marker{color:var(--sun)}
+.place-body{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:clamp(24px,4vw,48px);align-items:start}
+.place-body .prose p{color:var(--ink)}
+.numbers{margin:0;display:grid;gap:16px;padding:22px;background:var(--card);border:1px solid var(--line);border-radius:14px;position:sticky;top:90px}
+.numbers dt{font:700 1.5rem/1.1 var(--display);color:inherit}
+.numbers dt small{font:400 .85rem var(--body);color:var(--muted)}
+.numbers dd{margin:4px 0 0;font-size:.95rem;line-height:1.45;color:var(--muted)}
+.numbers-src{font-size:.85rem;color:var(--muted);margin:0}
+@media (max-width:900px){.place-body{grid-template-columns:1fr}.numbers{position:static}}
+.keys{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:36px}
+.keys>div{padding:18px 20px;background:var(--card);border:1px solid var(--line);border-radius:12px}
+.keys h4{font-size:1.05rem;margin-bottom:10px}
+.keys .cite,.numbers .cite{white-space:normal}
+.keys ul{margin:0;padding-left:1.1em;display:grid;gap:8px;color:var(--ink);font-size:.95rem;line-height:1.45}
+@media (max-width:960px){.keys{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.keys{grid-template-columns:1fr}}
+.table-note{max-width:var(--measure);color:var(--muted);font-size:1rem;margin-bottom:18px}
+.models{margin-top:40px}
+.models h3{font-size:clamp(1.4rem,2.6vw,1.9rem);margin-bottom:16px}
+.model-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.model-grid>div{padding:18px 20px;border-top:3px solid var(--line);display:grid;gap:8px;align-content:start}
+.model-grid h4{font-size:1.1rem}
+.model-grid p{font-size:.95rem;line-height:1.5;color:var(--muted)}
+.model-grid b{color:var(--ink)}
+@media (max-width:960px){.model-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.model-grid{grid-template-columns:1fr}}
+.rebut .prose{max-width:72ch}
+.rebut b{font-family:var(--display)}
+.closing .terms{max-width:var(--measure);color:color-mix(in srgb,var(--paper) 85%,transparent)}
+.report{max-width:72ch;padding:clamp(22px,4vw,40px);background:var(--card);border:1px solid var(--line);border-radius:14px}
+.report b{font-family:var(--display)}
+.pop .cred{margin-top:8px;color:var(--muted);font-style:italic}
 .credits{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px 28px;margin:0;padding:0;list-style:none;font:400 .92rem/1.5 var(--body);color:var(--muted)}
 .credits a{color:var(--ink)}
 footer.site{border-top:1px solid var(--line);padding-block:36px;font:400 .92rem var(--body);color:var(--muted)}
@@ -223,7 +257,9 @@ footer.site .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:spac
       <li><a href="#positions">Positions</a></li>
       <li><a href="#land">Land</a></li>
       <li><a href="#debate">Debate</a></li>
-      <li><a href="#sources">Sources</a></li>
+      <li><a href="#rebuttal">Rebuttal</a></li>
+      <li><a href="#report">Report</a></li>
+      <li><a href="#sources">Works Cited</a></li>
     </ul>
   </div>
   <div class="progress" id="progress"></div>
@@ -246,16 +282,22 @@ footer.site .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:spac
       <div class="stat"><b class="bcn">26.1M</b><span>visitors to Barcelona and its region in 2025 <button class="cite" data-src="mekles">Mekles</button></span></div>
       <div class="stat"><b class="bcn">$15.4B</b><span>in direct tourism spending in Barcelona <button class="cite" data-src="mekles">Mekles</button></span></div>
       <div class="stat"><b class="bali">81 → 22</b><span>hectares of farmland left in Sanur, Bali, 1993 to 2009 <button class="cite" data-src="putra">Maha Putra et al.</button></span></div>
-      <div class="stat"><b>2,742</b><span>Spanish news items studied on Barcelona's tourism model <button class="cite" data-src="gonzalez">González-Reverté &amp; Soliguer-Guix</button></span></div>
+      <div class="stat"><b>€7–12</b><span>combined tourist tax per person, per night, in Barcelona hotels <button class="cite" data-src="mekles">Mekles</button></span></div>
     </div>
   </div>
 
   <section class="section" id="intro">
     <div class="wrap intro">
       <div class="prose">
-        <p>Travel has become one of the world's biggest industries. Barcelona, Spain, and Bali, Indonesia, show the debate over its limits pretty clearly. Tourism brings jobs and spending to both. Barcelona and the region around it welcomed 26.1 million visitors in 2025 <button class="cite" data-src="mekles">Mekles</button>. At the same time, residents describe crowded public spaces, rising housing costs, and changes to everyday life, while the visitors who support the local economy add to those pressures.</p>
-        <p>If TCU suddenly added twenty thousand people, campus would feel different to everyone who's already there. Residents, businesses, governments, tourists, and environmental and cultural organizations all have a stake but rarely define the problem the same way.</p>
-        <p>This analysis overviews four positions found in the secondary sources. Readers should care because most of us travel now or will soon. Where and how we visit affects the communities we enter. The harder question is how many visitors, where, and on whose terms.</p>
+        <p>Travel has become one of the world's biggest industries, and Barcelona, Spain, and Bali, Indonesia, show the debate over its limits clearly. Barcelona and the region around it welcomed 26.1 million visitors in 2025, who spent roughly $15.4 billion, according to the Barcelona Tourism Observatory figures that Fox News editor Jessica Mekles reports <button class="cite" data-src="mekles">Mekles</button>. That money comes with pressure. In October 2026, hundreds of thousands of people marched in Barcelona, Madrid, and other Spanish cities over housing costs they link to mass tourism and short-term vacation rentals <button class="cite" data-src="mekles">Mekles</button>. In Sanur, a traditional village on Bali's south coast, farmland shrank from 81 to 22 hectares between 1993 and 2009 as tourism replaced farming as the main source of income <button class="cite" data-src="putra">Maha Putra et al.</button>. Even Barcelona's own sustainable tourism commissioner now sums up the city's message as “Not one tourist more” <button class="cite" data-src="mekles">qtd. in Mekles</button>.</p>
+        <p>This analysis is written for people who follow the economics and politics of tourism: residents and activists in crowded destinations, the officials and voters who set the rules, and travelers who want to know what their trips cost the places they visit. Residents, businesses, governments, tourists, and cultural and environmental groups all have a stake, but they rarely define the problem the same way. The four positions found in debates surrounding tourism in Barcelona and Bali turn on a handful of issues:</p>
+        <ul class="issues">
+          <li><b>Housing and crowding</b>: rents, short-term rentals, and packed public spaces</li>
+          <li><b>Land and sacred sites</b>: lost farmland and development on ceremonial ground</li>
+          <li><b>Jobs and income</b>: how much each place depends on visitor spending</li>
+          <li><b>Who decides</b>: whether residents have a real voice in tourism policy</li>
+        </ul>
+        <p>Readers should care because these choices are being made now. Barcelona raised its tourist tax in April 2026 and moved to restrict short-stay cruise visits that September <button class="cite" data-src="mekles">Mekles</button>, and Balinese communities have already protested a plan to build new land over a sacred bay <button class="cite" data-src="khamdevi">Khamdevi &amp; Bott</button>. Anyone who votes on these rules, lives with them, or books a trip shapes how they turn out. Where and how we visit affects the communities we enter. The harder question is how many visitors should come, where they should go, and on whose terms travel should be allowed or reconsidered when the needs of local populations come first.</p>
       </div>
       <aside class="aside" aria-label="The four positions">
         <span class="eyebrow">The four positions</span>
@@ -280,25 +322,50 @@ footer.site .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:spac
 
       <article class="place bcn">
         <div class="place-title"><h3>Barcelona, Spain</h3></div>
-        <p>Barcelona's 2017 summer protests drew international attention, and in October 2026 residents of Barcelona and other Spanish cities marched again over housing costs they link to mass tourism and short-term rentals. The city has answered with a higher combined tourist tax and plans to restrict short-stay cruise tourism.</p>
+        <div class="place-body">
+          <div class="prose">
+            <p>For readers who follow city politics, Barcelona shows how fast resident frustration can turn into policy. In summer 2017, protests against the effects of mass tourism drew international attention. Some were at times violent: activists using direct action, a form of protest that confronts its targets instead of lobbying officials, went after local businesses and foreign tourists, and much of the wider anti-tourism movement criticized those tactics <button class="cite" data-src="hughes">Hughes</button>. Neil Hughes, a University of Nottingham scholar who studies social movements in Spain, ties those protests to tourist apartments, which are flats rented to visitors instead of residents, and to regional nationalism <button class="cite" data-src="hughes">Hughes</button>.</p>
+            <p>Nine years later the anger is still there. In October 2026, hundreds of thousands of people in Barcelona, Madrid, and other Spanish cities marched over housing costs they link to mass tourism and short-term vacation rentals <button class="cite" data-src="mekles">Mekles</button>. The city has answered with charges and limits instead of a ban. Its sustainable tourism commissioner, José Antonio Donaire, says Barcelona began rethinking tourism in 2017 <button class="cite" data-src="mekles">Mekles</button>.</p>
+            <p>Has the tax solved the problem? The record so far says no. The higher tax took effect in April 2026, yet the largest housing marches came six months later, because the charge falls on visitors while the pressure residents feel is on rents and flats <button class="cite" data-src="mekles">Mekles</button>.</p>
+          </div>
+          <dl class="numbers">
+            <div><dt>€5 <small>($5.60)</small></dt><dd>city surcharge per person, per night, from April 1, 2026, added on top of the Catalan regional tax</dd></div>
+            <div><dt>€7–12 <small>($7.84–13.44)</small></dt><dd>combined hotel tax per person, per night, by hotel category, per the Catalan Tax Agency</dd></div>
+            <div><dt>$27</dt><dd>daily cruise-passenger surcharge, the legal maximum, initially approved by the city council</dd></div>
+            <div><dt>Sept. 2026</dt><dd>Barcelona finalized plans to restrict short-stay cruise tourism, meaning brief port visits by cruise passengers</dd></div>
+            <p class="numbers-src">All figures: <button class="cite" data-src="mekles">Mekles</button></p>
+          </dl>
+        </div>
         <div class="gallery">
           <figure class="big"><button data-lb="sagrada"><img src="img/sagrada.jpg" alt="The Sagrada Família basilica towers against a blue sky" loading="lazy"></button><figcaption><b>Sagrada Família</b>One of the crowded areas a travel writer describes <span>(Mekles)</span></figcaption></figure>
-          <figure class="tall"><button data-lb="rambla"><img src="img/rambla.jpg" alt="View down La Rambla from the Columbus monument, the tree-lined boulevard full of people" loading="lazy"></button><figcaption><b>La Rambla</b>Seen from the Columbus monument</figcaption></figure>
+          <figure class="tall"><button data-lb="rambla"><img src="img/rambla.jpg" alt="View down La Rambla from the Columbus monument, the tree-lined boulevard full of people" loading="lazy"></button><figcaption><b>La Rambla</b>Another crowded area named in the same report <span>(Mekles)</span></figcaption></figure>
           <figure><button data-lb="guell"><img src="img/guell.jpg" alt="Visitors on the mosaic terrace of Park Güell above the city" loading="lazy"></button><figcaption><b>Park Güell</b>Gaudí's hilltop park</figcaption></figure>
-          <figure><button data-lb="cruise"><img src="img/cruise.jpg" alt="A large cruise ship docked at the Port of Barcelona" loading="lazy"></button><figcaption><b>Port of Barcelona</b>Short-stay cruise tourism faces new limits</figcaption></figure>
+          <figure><button data-lb="cruise"><img src="img/cruise.jpg" alt="A large cruise ship docked at the Port of Barcelona" loading="lazy"></button><figcaption><b>Port of Barcelona</b>Short-stay cruise visits face a surcharge and new limits</figcaption></figure>
           <figure><button data-lb="barceloneta"><img src="img/barceloneta.jpg" alt="Barceloneta beach with sunbathers and apartment blocks behind" loading="lazy"></button><figcaption><b>Barceloneta</b>The city's busiest beach</figcaption></figure>
         </div>
       </article>
 
       <article class="place bali">
         <div class="place-title"><h3>Bali, Indonesia</h3></div>
-        <p>Many Balinese consider tourism a failure even though the island is famous as a destination. South Bali has felt modernization hardest, the Benoa Bay reclamation plan on a sacred ceremonial site drew strong protest, and in Sanur tourism now outweighs farming as the main source of income.</p>
+        <div class="place-body">
+          <div class="prose">
+            <p>For readers who care about culture and land, Bali shows a different cost. M. Khamdevi and H. Bott, urban planning researchers at the University of Stuttgart, report that many Balinese consider tourism a failure even though the island is famous as a destination <button class="cite" data-src="khamdevi">Khamdevi &amp; Bott</button>. They trace that view to modernization in South Bali, in places such as Denpasar, Kuta, and Ubud, and to outside influence that has changed local culture, especially traditional houses and buildings <button class="cite" data-src="khamdevi">Khamdevi &amp; Bott</button>.</p>
+            <p>The sharpest conflict came over Benoa Bay. A reclamation project planned to build new land in the bay for leisure and tourism development on a sacred site used for ceremonies, and it drew strong local protest. Khamdevi and Bott treat it as the peak of the conflict over how tourism is changing the island <button class="cite" data-src="khamdevi">Khamdevi &amp; Bott</button>.</p>
+            <p>The economic shift is just as clear at the village level. In Sanur, tourism now outweighs farming as the main source of income, and residents say that income helps pay for their rituals. They also criticize the development spreading onto rice fields and report little say in decisions dominated by investors and the formal government <button class="cite" data-src="putra">Maha Putra et al.</button>.</p>
+            <p>If mass tourism has failed, what else is being tried? Khamdevi and Bott point to community-run sustainable tourism in North Bali and call for tourism grounded in local context <button class="cite" data-src="khamdevi">Khamdevi &amp; Bott</button>. Maha Putra et al. propose a negotiation platform that brings residents, traditional leaders, businesses, government, and investors into one planning process <button class="cite" data-src="putra">Maha Putra et al.</button>.</p>
+          </div>
+          <dl class="numbers">
+            <div><dt>81 → 22 ha</dt><dd>agricultural land in Sanur, 1993 to 2009, a loss of 59 hectares <button class="cite" data-src="putra">Maha Putra et al.</button></dd></div>
+            <div><dt>#1</dt><dd>tourism has passed farming as Sanur's main source of income <button class="cite" data-src="putra">Maha Putra et al.</button></dd></div>
+            <div><dt>South vs. North</dt><dd>modernization hit South Bali hardest, while North Bali is testing community-run tourism <button class="cite" data-src="khamdevi">Khamdevi &amp; Bott</button></dd></div>
+          </dl>
+        </div>
         <div class="gallery">
           <figure class="big"><button data-lb="jatiluwih"><img src="img/jatiluwih.jpg" alt="Terraced green rice fields at Jatiluwih, Bali, with palm trees and mountains" loading="lazy"></button><figcaption><b>Rice terraces at Jatiluwih</b>In Sanur, farmland like this fell from 81 to 22 hectares <span>(Maha Putra et al.)</span></figcaption></figure>
           <figure class="tall"><button data-lb="besakih"><img src="img/besakih.jpg" alt="The tiered shrines of Pura Besakih, Bali's mother temple, on a mountainside" loading="lazy"></button><figcaption><b>Pura Besakih</b>Ritual life that tourism income helps fund</figcaption></figure>
-          <figure><button data-lb="sanur"><img src="img/sanur.jpg" alt="Morning light over Sanur Beach with traditional boats on the water" loading="lazy"></button><figcaption><b>Sanur Beach</b>A village turned destination</figcaption></figure>
-          <figure><button data-lb="tanahlot"><img src="img/tanahlot.jpg" alt="Tanah Lot sea temple on its rock island at sunset, with visitors on the shore" loading="lazy"></button><figcaption><b>Tanah Lot</b>Sea temple and major attraction</figcaption></figure>
-          <figure><button data-lb="ubud"><img src="img/ubud.jpg" alt="A street in Ubud lined with shops and visitors" loading="lazy"></button><figcaption><b>Ubud</b>Central Bali's cultural hub</figcaption></figure>
+          <figure><button data-lb="sanur"><img src="img/sanur.jpg" alt="Morning light over Sanur Beach with traditional boats on the water" loading="lazy"></button><figcaption><b>Sanur Beach</b>A farming village turned destination</figcaption></figure>
+          <figure><button data-lb="tanahlot"><img src="img/tanahlot.jpg" alt="Tanah Lot sea temple on its rock island at sunset, with visitors on the shore" loading="lazy"></button><figcaption><b>Tanah Lot</b>Sacred sites draw both worshippers and visitors</figcaption></figure>
+          <figure><button data-lb="ubud"><img src="img/ubud.jpg" alt="A street in Ubud lined with shops and visitors" loading="lazy"></button><figcaption><b>Ubud</b>One of the South Bali areas reshaped by modernization <span>(Khamdevi &amp; Bott)</span></figcaption></figure>
         </div>
       </article>
     </div>
@@ -309,7 +376,7 @@ footer.site .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:spac
       <div class="section-head">
         <span class="eyebrow">The stakeholders</span>
         <h2>Four positions, one shared problem</h2>
-        <p>Choose a position to see its claim, its reasoning, the evidence it relies on, and who speaks for it in the sources.</p>
+        <p>Putting these four positions side by side shows two things. Tourism in Barcelona and Bali is complex, and no single group has a solution the others accept. And because all four describe real strain, the problem clearly needs fixing. Choose a position to see its claim, its reasoning, the evidence it relies on, and who speaks for it in the sources.</p>
       </div>
       <div class="stance">
         <div class="scale" aria-hidden="true">
@@ -329,8 +396,9 @@ footer.site .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:spac
       <div class="prose">
         <span class="eyebrow bali">Land use in Sanur</span>
         <h2 style="font-size:clamp(2rem,4.4vw,3.2rem);font-weight:800">Nearly three quarters of the farmland, gone in sixteen years</h2>
-        <p>Using urban morphology, the study of a settlement's physical form and how it changes, Maha Putra et al. trace Sanur's shift from an agricultural village to a tourist destination <button class="cite" data-src="putra">Maha Putra et al.</button>.</p>
-        <p>Residents appreciate the income, which helps fund rituals. They also criticize development on rice fields and report little influence over decisions dominated by investors and the formal government.</p>
+        <p>Nyoman Gede Maha Putra, Georgia Butina Watson, and Regina Mapua Lim are researchers in architecture and urban planning. They studied Sanur using urban morphology. In plain terms, that means comparing maps, building layouts, and land use across the years to see how a place's physical shape changes. They paired it with interviews with residents <button class="cite" data-src="putra">Maha Putra et al.</button>.</p>
+        <p>Their maps show Sanur turning from an agricultural village into a tourist destination, with agricultural land falling from 81 to 22 hectares between 1993 and 2009. Residents welcome the tourism income because it helps fund their rituals, but they object to development on rice fields and say investors and the formal government make the decisions <button class="cite" data-src="putra">Maha Putra et al.</button>.</p>
+        <p>For residents, the rice fields are more than farmland. The authors argue that adapting to global tourism “should not compromise the preservation of natural resources and the rituals” <button class="cite" data-src="putra">Maha Putra et al.</button>. Their negotiation platform puts that idea into practice with four parts: cosmology, the Balinese religious worldview; socio-political structures; physical development; and shared social experiences.</p>
       </div>
       <figure class="chart seen" id="chart" style="margin:0">
         <svg viewBox="0 0 420 300" role="img" aria-label="Agricultural land in Sanur: 81 hectares in 1993, 22 hectares in 2009">
@@ -340,7 +408,6 @@ footer.site .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:spac
           <text class="t" x="34" y="254" text-anchor="end">0</text>
           <text class="t" x="34" y="154" text-anchor="end">40</text>
           <text class="t" x="34" y="54" text-anchor="end">80</text>
-          <!-- scale: 2.5px per hectare, baseline y=250 -->
           <rect class="bar" x="90" y="47.5" width="100" height="202.5" rx="4" fill="var(--bali)"/>
           <rect class="bar" x="250" y="195" width="100" height="55" rx="4" fill="var(--sun)"/>
           <text class="v" x="140" y="36" text-anchor="middle">81 ha</text>
@@ -361,20 +428,56 @@ footer.site .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:spac
         <h2>They agree more on the problem than on the fix</h2>
       </div>
       <div class="agree">
-        <div><h4>Gains and strain</h4><p>All four positions acknowledge that tourism brings both economic gains and social strain.</p></div>
+        <div><h4>Gains and strain</h4><p>All four positions acknowledge that tourism brings economic gains along with three kinds of strain: economic (rents and housing), cultural (sacred sites and traditional buildings), and environmental (lost farmland).</p></div>
         <div><h4>Pressure on places</h4><p>Three describe pressure on housing, land, or public space. The economic position weighs that pressure against income.</p></div>
         <div><h4>Who decides</h4><p>Stewards and residents want a bigger say, while governments present regulation as an answer to resident concerns.</p></div>
       </div>
+
+      <div class="keys">
+        <div class="bcn"><h4>Residents &amp; activists</h4><ul><li>Barcelona's 2017 direct-action protests <button class="cite" data-src="hughes">Hughes</button></li><li>October 2026 housing marches across Spain <button class="cite" data-src="mekles">Mekles</button></li><li>Benoa Bay protests in Bali <button class="cite" data-src="khamdevi">Khamdevi &amp; Bott</button></li></ul></div>
+        <div><h4>Governments</h4><ul><li>€5 city surcharge from April 2026 <button class="cite" data-src="mekles">Mekles</button></li><li>Cruise surcharge up to $27 a day and short-stay cruise limits <button class="cite" data-src="mekles">Mekles</button></li><li>Governance as the press's favored fix <button class="cite" data-src="gonzalez">González-Reverté &amp; Soliguer-Guix</button></li></ul></div>
+        <div style="color:var(--sun)"><h4>Tourism economy</h4><ul><li>26.1 million visitors and $15.4 billion spent <button class="cite" data-src="mekles">Mekles</button></li><li>Tourism treated as strategic for Barcelona <button class="cite" data-src="gonzalez">González-Reverté &amp; Soliguer-Guix</button></li><li>Tourism replacing farming in Sanur <button class="cite" data-src="putra">Maha Putra et al.</button></li></ul></div>
+        <div class="bali"><h4>Stewards</h4><ul><li>Sanur farmland down from 81 to 22 ha <button class="cite" data-src="putra">Maha Putra et al.</button></li><li>Sacred site threatened at Benoa Bay <button class="cite" data-src="khamdevi">Khamdevi &amp; Bott</button></li><li>Community-run tourism in North Bali <button class="cite" data-src="khamdevi">Khamdevi &amp; Bott</button></li></ul></div>
+      </div>
+
+      <p class="table-note"><b>How to read the table:</b> <i>Scale</i> means how much each position wants the amount of tourism to change, from keeping it as it is to cutting it sharply. <i>Process</i> means the method each one uses to push for that change. <i>Values</i> are what each position protects first.</p>
       <div class="mtoggle"><span class="eyebrow">Highlight a position</span><span id="mchips"></span></div>
       <div class="table-scroll">
         <table class="m" id="matrix">
           <thead><tr><th scope="col"></th><th scope="col" class="bcn">Residents &amp; activists</th><th scope="col">Governments</th><th scope="col" style="color:var(--sun)">Tourism economy</th><th scope="col" class="bali">Stewards</th></tr></thead>
           <tbody>
-            <tr><th scope="row">Scale</th><td>Large reductions or structural change</td><td>Keep tourism, manage it; mainstream debate stops short of a “transformative turn”</td><td>Continue; benefits are large and hard to replace</td><td>Reshape it to protect land, water, and ritual</td></tr>
-            <tr><th scope="row">Process</th><td>Protest and direct action <button class="cite" data-src="hughes">Hughes</button></td><td>Taxes and rules <button class="cite" data-src="mekles">Mekles</button></td><td>Visitor counts and spending guide decisions</td><td>A negotiation platform with residents, leaders, business, government, and investors <button class="cite" data-src="putra">Maha Putra et al.</button></td></tr>
+            <tr><th scope="row">Scale</th><td>Large reductions or structural change, such as stopping tourist apartments from taking residents' housing</td><td>Keep tourism but manage it, as with Barcelona's taxes and cruise limits; mainstream debate stops short of a “transformative turn”</td><td>Continue, because visitor spending of $15.4 billion a year is hard to replace</td><td>Reshape tourism to protect land and sacred sites, such as Sanur's rice fields and Benoa Bay</td></tr>
+            <tr><th scope="row">Process</th><td>Protest and direct action, from the 2017 actions to the 2026 marches <button class="cite" data-src="hughes">Hughes</button></td><td>Taxes and rules: a €5 surcharge and a cruise surcharge of up to $27 a day <button class="cite" data-src="mekles">Mekles</button></td><td>Visitor counts and spending figures guide decisions</td><td>A negotiation platform with residents, traditional leaders, businesses, government, and investors <button class="cite" data-src="putra">Maha Putra et al.</button></td></tr>
             <tr><th scope="row">Values</th><td>Affordable housing, belonging</td><td>Economic stability, public order</td><td>Economic opportunity, freedom to explore</td><td>Tradition, ecological harmony</td></tr>
           </tbody>
         </table>
+      </div>
+
+      <div class="models">
+        <h3>How well does each approach work?</h3>
+        <div class="model-grid">
+          <div><h4 class="bcn">Protest</h4><p class="pro"><b>Works:</b> it forces the issue onto the agenda, as when Barcelona began rethinking tourism in 2017.</p><p class="con"><b>Falls short:</b> confrontational tactics divide the movement itself, drawing criticism even from other activists.</p></div>
+          <div><h4>Regulation</h4><p class="pro"><b>Works:</b> taxes and cruise limits keep visitors coming while asking them to pay more.</p><p class="con"><b>Falls short:</b> a charge on visitors did not stop the 2026 housing marches, because it does not reach rents.</p></div>
+          <div><h4 style="color:var(--sun)">Growth</h4><p class="pro"><b>Works:</b> visitor spending supports jobs and, in Sanur, even pays for rituals.</p><p class="con"><b>Falls short:</b> it treats lost farmland and sacred sites as a price worth paying.</p></div>
+          <div><h4 class="bali">Stewardship</h4><p class="pro"><b>Works:</b> it gives residents a seat at the table and protects what makes a place distinct.</p><p class="con"><b>Falls short:</b> negotiation is slow, and investors and government still hold most of the power in Sanur.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="rebuttal" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Counterargument</span>
+        <h2>“Just tax the tourists, or keep them out”</h2>
+      </div>
+      <div class="rebut">
+        <div class="prose">
+          <p><b>The opposing view.</b> Some readers see overtourism as a simple contest between local governments and visitors, with one fix that works everywhere. Raise the tax high enough, or cap the number of visitors, and the problem goes away.</p>
+          <p><b>What that view gets right.</b> Taxes and caps do respond to real anger. Barcelona now adds a €5 city surcharge to the Catalan tax, bringing hotel stays to between €7 and €12 per person per night, and its council has approved raising the cruise surcharge to the legal maximum of $27 a day <button class="cite" data-src="mekles">Mekles</button>. When the city's own commissioner says “Not one tourist more,” limits are clearly part of the answer <button class="cite" data-src="mekles">qtd. in Mekles</button>.</p>
+          <p><b>Why one fix is not enough.</b> The debate is not a two-sided fight. At least four groups have a stake, and even residents disagree with each other: much of Barcelona's anti-tourism movement criticized the direct action of 2017 <button class="cite" data-src="hughes">Hughes</button>. The tax alone has not settled things either. It rose in April 2026, and hundreds of thousands of people still marched over housing that October <button class="cite" data-src="mekles">Mekles</button>, because the money comes from visitors while the pressure falls on rents and tourist apartments.</p>
+          <p>A cap carries its own cost. In Sanur, tourism is now the main source of income and helps pay for rituals, so cutting visitors would hurt the same residents a cap is meant to protect <button class="cite" data-src="putra">Maha Putra et al.</button>. No tax brings back the 59 hectares of farmland that Sanur lost, and none protects a sacred bay on its own <button class="cite" data-src="khamdevi">Khamdevi &amp; Bott</button>. The models that hold up are local and shared: community-run tourism in North Bali <button class="cite" data-src="khamdevi">Khamdevi &amp; Bott</button>, and a negotiation platform that seats residents beside investors <button class="cite" data-src="putra">Maha Putra et al.</button>.</p>
+        </div>
       </div>
     </div>
   </section>
@@ -383,17 +486,41 @@ footer.site .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:spac
     <div class="wrap">
       <span class="eyebrow">The takeaway</span>
       <blockquote>A debate that's less about whether tourism has value than about <mark>who absorbs its costs</mark> and who controls the decisions that shape it.</blockquote>
-      <p>These overlaps suggest the positions look at the same evidence of strain and reach different conclusions from it, because each one starts with a different answer to who benefits from tourism and who pays for it.</p>
-      <p>The sources hint at a workable middle. Barcelona's combined tourist tax and limits on short-stay cruises keep visitors coming while asking them to cover more of what they cost <button class="cite" data-src="mekles">Mekles</button>. North Bali's community-run tourism <button class="cite" data-src="khamdevi">Khamdevi &amp; Bott</button> and a negotiation platform that seats residents beside investors <button class="cite" data-src="putra">Maha Putra et al.</button> show what it looks like when locals help set the terms. Tourism stays, within limits that the people who live with it help decide.</p>
+      <p>The four positions look at the same evidence of economic, cultural, and environmental strain and reach different conclusions, because each starts with a different answer to who benefits from tourism and who pays for it. The sources point to a workable middle: tourism stays, within limits that the people who live with it help decide. In practice, those limits look like this:</p>
+      <ul class="terms">
+        <li><b>Visitors pay a fair share</b> through charges like Barcelona's €5 nightly surcharge <button class="cite" data-src="mekles">Mekles</button></li>
+        <li><b>Short visits are limited</b> where they crowd the city most, like Barcelona's cruise surcharge and the short-stay limits finalized in September 2026 <button class="cite" data-src="mekles">Mekles</button></li>
+        <li><b>Homes stay homes</b> instead of becoming tourist apartments <button class="cite" data-src="hughes">Hughes</button></li>
+        <li><b>Farmland and sacred sites are off-limits</b> to tourism development, from Sanur's rice fields to Benoa Bay <button class="cite" data-src="putra">Maha Putra et al.</button></li>
+        <li><b>Residents get a seat</b> in planning alongside investors and government <button class="cite" data-src="putra">Maha Putra et al.</button></li>
+      </ul>
+      <p><b>What readers can do.</b> Residents and voters can push for those terms by name instead of for a single tax or ban. Travelers can learn about a destination's debates before they go, stay in licensed hotels instead of flats taken out of the housing market, support community-run tourism like North Bali's, and treat temples and ceremonies as places of worship, not backdrops. Tourism does not have to end for these places to stay livable, but the people who live there should help set its limits.</p>
     </div>
   </section>
 
-  <section class="section" id="sources">
+  <section class="section" id="report">
     <div class="wrap">
       <div class="section-head">
-        <span class="eyebrow">Annotated bibliography</span>
-        <h2>Sources</h2>
-        <p>Every citation on this page links here. Open an entry to read the annotation.</p>
+        <span class="eyebrow">Rhetorical analysis report</span>
+        <h2>Why this site looks and works the way it does</h2>
+      </div>
+      <div class="report prose">
+        <p>I turned my stakeholder analysis into an interactive website because the topic is about places, and readers understand a place faster when they can see it. My audience is people who follow the economics and politics of tourism: residents and activists in crowded destinations, the officials and voters who set the rules, and travelers deciding where to go. Most of them will skim a website on a phone instead of reading it straight through, so every design choice had to make the argument clear at a glance and still hold up for a reader who looks closely.</p>
+        <p><b>Ethos.</b> Because readers might distrust a student site on a political topic, I built credibility into the page. Every citation is clickable and opens the full MLA entry, and the first time each source appears I name the author's credentials, such as a University of Nottingham social-movement scholar and University of Stuttgart planning researchers. The Works Cited lets readers filter sources by place and type, so they can see I used four scholarly articles and one news report. Every photo is credited with its creator and license.</p>
+        <p><b>Logos.</b> I opened with a strip of four numbers, 26.1 million visitors, $15.4 billion in spending, the drop from 81 to 22 hectares of farmland, and Barcelona's €7–12 nightly tax, because concrete figures make the scale of the problem hard to dismiss. The bar chart of Sanur's farmland is drawn to scale so the 73 percent loss is visible before it is read. The comparison table and the “How well does each approach work?” section lay the four positions next to each other so readers can weigh them on the same terms.</p>
+        <p><b>Pathos.</b> The opening photo of Barcelona from the air and the gallery of rice terraces and temples remind readers that these are real homes, not just destinations. I paired emotional moments, like the October 2026 housing marches and the protest over a sacred bay, with sources, so the feeling is backed by evidence.</p>
+        <p><b>Arrangement and stance.</b> The stakeholder explorer lets readers choose a position and see its claim, reasoning, evidence, audience, and values. Each position is presented fairly, which supports my ethos, but the slider places them on a scale from “keep tourism as it is” to “large reductions,” and a dashed band marks the middle ground. That band quietly signals my stance: tourism should stay, within limits residents help set. The counterargument section then answers readers who think one tax or cap will solve everything, and the takeaway ends with specific terms and actions instead of a general call to care.</p>
+        <p><b>Design choices.</b> I gave each place its own color, blue for Barcelona and green for Bali, so readers can track which city a fact belongs to. Short paragraphs, plain headings, and a sticky menu fit the way people read online. The site works on phones, supports keyboard navigation, and includes alt text for every photo, so more readers can use it.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="sources" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Annotated</span>
+        <h2>Works Cited</h2>
+        <p>Every citation on this page links here. Open an entry to read its annotation.</p>
       </div>
       <div class="filters" role="group" aria-label="Filter sources">
         <button class="chip" data-f="all" aria-pressed="true">All 5</button>
@@ -425,42 +552,47 @@ footer.site .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:spac
 <script>
 const SOURCES={
   gonzalez:{short:"González-Reverté & Soliguer-Guix",tags:["barcelona","scholarly"],
+    cred:"Tourism researchers at the Open University of Catalonia (UOC) in Barcelona.",
     mla:'González-Reverté, Francesc, and Anna Soliguer-Guix. “Tourismification Narratives and the ‘Transformative Turn’ in Tourism: An Analysis Derived from the Spanish Press Debate on the Barcelona Tourism Model.” <i>European Journal of Cultural Studies</i>, vol. 25, no. 5, 2022, pp. 1324–43, <a href="https://doi.org/10.1177/13675494221084119" target="_blank" rel="noopener">https://doi.org/10.1177/13675494221084119</a>.',
-    note:["In this article, Francesc González-Reverté and Anna Soliguer-Guix argue that Spanish press coverage of Barcelona's tourism has shifted from a growth-based discourse to a more critical one, but it still treats tourism as a necessary and strategic part of the city. They analyze 2,742 news items published between 2008 and 2020 using discourse analysis, a method for studying how language shapes what a society treats as normal. They also draw on Foucault's theory of discourse.","Their key terms are tourismification, the process by which a city becomes more and more organized around tourism, as well as tourism-phobia, a term used in Spain for hostility toward tourism. They find three narrative axes: the local community's viewpoint, which frames mass tourism as a contested social issue; governance as the proposed solution; and tourism-phobia as a tool for politicizing the debate. The press, they conclude, avoids alternatives that call for a “transformative turn,” meaning a fundamental change in how tourism is organized.","In my final argument, I plan to use this article as supporting evidence of how Barcelona's public debate frames tourism, which backs my claim that tourism should stay but be managed more closely. I'll also use it as a counterpoint to activists who want deeper change, since it shows how far mainstream discourse is willing to go."]},
+    note:["In this article, Francesc González-Reverté and Anna Soliguer-Guix, tourism researchers at the Open University of Catalonia, argue that Spanish press coverage of Barcelona's tourism has shifted from a growth-based discourse to a more critical one, but it still treats tourism as a necessary and strategic part of the city. They analyze 2,742 news items, meaning articles published in the Spanish press between 2008 and 2020, using discourse analysis, a method for studying how language shapes what a society treats as normal. They also draw on Foucault's theory of discourse.","Their key terms are tourismification, the process by which a city becomes more and more organized around tourism, as well as tourism-phobia, a term used in Spain for hostility toward tourism. They find three narrative axes: the local community's viewpoint, which frames mass tourism as a contested social issue; governance as the proposed solution; and tourism-phobia as a tool for politicizing the debate. The press, they conclude, avoids alternatives that call for a “transformative turn,” meaning a fundamental change in how tourism is organized.","I use this article as supporting evidence of how Barcelona's public debate frames tourism, which backs my claim that tourism should stay but be managed more closely. I also use it as a counterpoint to activists who want deeper change, since it shows how far mainstream discourse is willing to go."]},
   hughes:{short:"Hughes",tags:["barcelona","scholarly"],
+    cred:"University of Nottingham scholar who studies social movements in Spain.",
     mla:'Hughes, Neil. “‘Tourists Go Home’: Anti-Tourism Industry Protest in Barcelona.” <i>Social Movement Studies</i>, vol. 17, no. 4, 2018, pp. 471–77, <a href="https://doi.org/10.1080/14742837.2018.1468244" target="_blank" rel="noopener">https://doi.org/10.1080/14742837.2018.1468244</a>.',
-    note:["Neil Hughes argues that the 2017 wave of anti-tourism protests in Barcelona is best understood as both a continuation of and a change within the city's urban social movements, which are resident-led campaigns over city issues that have long opposed neoliberal urbanization, or city development driven by market forces. In this short profile, he looks at the at times violent protests against the effects of mass tourism that drew international attention in the summer of 2017.","He focuses on direct action, a form of protest that confronts its targets instead of lobbying officials, as practiced by the CUP, a Catalan pro-independence left party. Its actions targeted local businesses and foreign tourists and drew a mostly critical response from the wider anti-tourism movement. Hughes also ties the events to regional nationalism and to tourist apartments, which are flats rented to visitors instead of residents.","I plan to use Hughes as the main example of the resident and activist position, which I'll answer in my argument. His account shows that protest in Barcelona has a longer history than recent headlines suggest. It also helps me show that the resident position isn't uniform, since some people in the movement criticized confrontational tactics."]},
+    note:["Neil Hughes, a University of Nottingham scholar of social movements in Spain, argues that the 2017 wave of anti-tourism protests in Barcelona is best understood as both a continuation of and a change within the city's urban social movements, which are resident-led campaigns over city issues that have long opposed neoliberal urbanization, or city development driven by market forces. In this short profile, he looks at the at times violent protests against the effects of mass tourism that drew international attention in the summer of 2017.","He focuses on direct action, a form of protest that confronts its targets instead of lobbying officials, as practiced by the CUP, a Catalan pro-independence left party. Its actions targeted local businesses and foreign tourists and drew a mostly critical response from the wider anti-tourism movement. Hughes also ties the events to regional nationalism and to tourist apartments, which are flats rented to visitors instead of residents.","I use Hughes as the main example of the resident and activist position, which I answer in my counterargument. His account shows that protest in Barcelona has a longer history than recent headlines suggest. It also shows that the resident position isn't uniform, since some people in the movement criticized confrontational tactics."]},
   khamdevi:{short:"Khamdevi & Bott",tags:["bali","scholarly"],
-    mla:'Khamdevi, M., and H. Bott. “Rethinking Tourism: Bali’s Failure.” <i>IOP Conference Series: Earth and Environmental Science</i>, vol. 126, 2018, article 012171, <a href="https://doi.org/10.1088/1755-1315/126/1/012171" target="_blank" rel="noopener">https://doi.org/10.1088/1755-1315/126/1/012171</a>.',
-    note:["M. Khamdevi and H. Bott argue that tourism in Bali should be rethought because many Balinese consider it a failure even though the island is famous as a destination. They describe the negative effects of modernization in South Bali, in places such as Denpasar and Kuta. They also name the Benoa Bay reclamation project, a plan to build new land in the bay for leisure developments on a sacred ceremonial site, as the peak of the conflict that drew strong local protest. In contrast, they note community-run sustainable tourism initiatives in North Bali.","Using a qualitative approach, which interprets meaning and context instead of counting data, the authors reconsider how tourism is defined and conclude that Bali needs a more sustainable tourism grounded in local context.","I plan to use this source as supporting evidence and as my main window into Balinese residents' perspectives, since it shows tourism's costs at the community level. The contrast between South and North Bali will also help me describe what a balanced, locally guided tourism model might look like."]},
+    cred:"Urban planning researchers at the University of Stuttgart, Germany.",
+    mla:'Khamdevi, M., and H. Bott. “Rethinking Tourism: Bali’s Failure.” <i>IOP Conference Series: Earth and Environmental Science</i>, vol. 126, no. 1, 2018, article 012171, <a href="https://doi.org/10.1088/1755-1315/126/1/012171" target="_blank" rel="noopener">https://doi.org/10.1088/1755-1315/126/1/012171</a>.',
+    note:["M. Khamdevi and H. Bott, urban planning researchers at the University of Stuttgart, argue that tourism in Bali should be rethought because many Balinese consider it a failure even though the island is famous as a destination. They describe the negative effects of modernization in South Bali, in places such as Denpasar, Kuta, and Ubud. They also name the Benoa Bay reclamation project, a plan to build new land in the bay for leisure developments on a sacred ceremonial site, as the peak of the conflict that drew strong local protest. In contrast, they note community-run sustainable tourism initiatives in North Bali.","Using a qualitative approach, which interprets meaning and context instead of counting data, the authors reconsider how tourism is defined and conclude that Bali needs a more sustainable tourism grounded in local context.","I use this source as supporting evidence and as my main window into Balinese residents' perspectives, since it shows tourism's costs at the community level. The contrast between South and North Bali also helps me describe what a balanced, locally guided tourism model might look like."]},
   putra:{short:"Maha Putra et al.",tags:["bali","scholarly"],
+    cred:"Researchers in architecture and urban planning who studied Sanur's land use and interviewed its residents.",
     mla:'Maha Putra, Nyoman Gede, et al. “Actors That Affect Place-Identity Transformation of a Traditional Settlement in the Age of Global Tourism: The Case of Sanur in Denpasar-Bali.” <i>Journal of Research in Architecture and Planning</i>, vol. 27, no. 2, 2019, pp. 7–18, <a href="https://doi.org/10.53700/jrap2722019_2" target="_blank" rel="noopener">https://doi.org/10.53700/jrap2722019_2</a>.',
-    note:["Nyoman Gede Maha Putra, Georgia Butina Watson, and Regina Mapua Lim argue that tourism has reshaped place-identity, the distinctive character and meanings that make a place recognizable to the people who live there, in the traditional Balinese area of Sanur and that protecting it takes negotiation among the actors involved.","Using urban morphology, the study of a settlement's geography and how it changes, along with qualitative interviews, they trace Sanur's shift from an agricultural village to a tourist destination. They note that tourism now outweighs farming as the main source of income and that agricultural land fell from eighty-one to twenty-two hectares between 1993 and 2009. Residents appreciate the income, which helps fund rituals, but they criticize development on rice fields and report little influence over decisions dominated by investors and the formal government. The authors propose a negotiation platform with four components covering cosmology, socio-political structures, physical development, and shared social experiences.","I plan to use this article as supporting evidence to show how tourism affects culture and land use in Bali at the neighborhood level and to support my argument that residents need a real voice in how tourism is managed. Its negotiation model will also shape how I describe what balance between tourism and local needs could look like."]},
+    note:["Nyoman Gede Maha Putra, Georgia Butina Watson, and Regina Mapua Lim, researchers in architecture and urban planning, argue that tourism has reshaped place-identity, the distinctive character and meanings that make a place recognizable to the people who live there, in the traditional Balinese area of Sanur and that protecting it takes negotiation among the actors involved.","Using urban morphology, the study of how a settlement's physical layout changes over time, along with qualitative interviews, they trace Sanur's shift from an agricultural village to a tourist destination. They note that tourism now outweighs farming as the main source of income and that agricultural land fell from eighty-one to twenty-two hectares between 1993 and 2009. Residents appreciate the income, which helps fund rituals, but they criticize development on rice fields and report little influence over decisions dominated by investors and the formal government. The authors propose a negotiation platform with four components covering cosmology, socio-political structures, physical development, and shared social experiences.","I use this article as supporting evidence to show how tourism affects culture and land use in Bali at the neighborhood level and to support my argument that residents need a real voice in how tourism is managed. Its negotiation model also shapes how I describe what balance between tourism and local needs could look like."]},
   mekles:{short:"Mekles",tags:["barcelona","journalism"],
+    cred:"Lifestyle team editor at Fox News Digital.",
     mla:'Mekles, Jessica. “Furious Crowds Protest Sky-High Housing Costs and Mass Tourism in Major City.” <i>Fox News</i>, 14 Oct. 2026, <a href="https://www.foxnews.com/travel/furious-crowds-protest-sky-high-housing-mass-tourism-major-city" target="_blank" rel="noopener">www.foxnews.com/travel/furious-crowds-protest-sky-high-housing-mass-tourism-major-city</a>.',
-    note:["Jessica Mekles reports for Fox News that residents of Barcelona and other Spanish cities have taken to the streets in large numbers over housing costs they link to mass tourism and short-term vacation rentals, which are apartments converted from housing into visitor stays. The article cites the Barcelona Tourism Observatory for 26.1 million visitors to the city and region in 2025 and about $15.4 billion in direct tourism spending.","It also outlines the city's response, including a higher combined tourist tax from April 1 and restrictions on short-stay cruise tourism, meaning brief port visits by cruise passengers. Barcelona's commissioner for sustainable tourism says the city began rethinking tourism in 2017. A travel writer who recently moved to Barcelona describes crowded areas such as Las Ramblas and the Sagrada Familia while questioning how anyone should decide who may visit.","I plan to use this article as supporting evidence of Barcelona's current policy responses and visitor figures and to show how a mainstream American outlet presents the issue. It was published October 14, 2026, so it's my most current source, but because it's journalism instead of scholarship, I'll pair it with academic sources like Hughes when I make claims about causes."]}
+    note:["Jessica Mekles, a lifestyle team editor at Fox News Digital, reports that hundreds of thousands of residents of Barcelona, Madrid, and other Spanish cities have taken to the streets over housing costs they link to mass tourism and short-term vacation rentals, which are apartments converted from housing into visitor stays. The article cites the Barcelona Tourism Observatory for 26.1 million visitors to the city and region in 2025 and about $15.4 billion in direct tourism spending.","It also outlines the city's response: a €5 ($5.60) city surcharge from April 1 on top of the Catalan tax, for a combined €7–12 per person per night depending on hotel category; a cruise-passenger surcharge raised to the legal maximum of $27 a day; and restrictions on short-stay cruise tourism, meaning brief port visits by cruise passengers, finalized in September 2026. Barcelona's commissioner for sustainable tourism, José Antonio Donaire, says the city began rethinking tourism in 2017. A travel writer who recently moved to Barcelona describes crowded areas such as Las Ramblas and the Sagrada Familia while questioning how anyone should decide who may visit.","I use this article as supporting evidence of Barcelona's current policy responses and visitor figures and to show how a mainstream American outlet presents the issue. It was published October 14, 2026, so it's my most current source, but because it's journalism instead of scholarship, I pair it with academic sources like Hughes when I make claims about causes."]}
 };
 const C=s=>`<button class="cite" data-src="${s}">${SOURCES[s].short}</button>`;
 const POSITIONS=[
   {id:"residents",name:"Residents & activists",color:"var(--bcn)",at:90,
-   claim:"Tourism's costs land hardest on the people who live in popular destinations. They want large reductions or structural changes to how tourism works.",
-   facts:{Reasoning:"Links housing costs and crowding to visitor growth; neighborhood life suffers as a result.",Evidence:"Mostly lived experience and public demonstrations, sometimes direct action.",Audience:"Local officials and other residents.",Values:"Affordable housing and a sense of belonging."},
-   more:[`Hughes stands in for this position. He treats Barcelona's summer 2017 protests, which targeted tourists and local businesses, as a mix of continuity and change in urban social movements that have long resisted market-driven city development ${C("hughes")}.`,`Khamdevi and Bott carry the same stance to Bali, where they report that most residents consider tourism a failure and protested the Benoa Bay reclamation project ${C("khamdevi")}.`],
+   claim:"For the people who live in popular destinations, tourism's costs land hardest at home. They want large reductions or structural changes to how tourism works, because rising rents, crowded streets, and lost land fall on them while much of the money flows elsewhere.",
+   facts:{Reasoning:"Links housing costs and crowding to visitor growth; neighborhood life suffers as a result.",Evidence:"Lived experience, public demonstrations, and sometimes direct action.",Audience:"Local officials and other residents.",Values:"Affordable housing and a sense of belonging."},
+   more:[`Neil Hughes, a University of Nottingham scholar who studies social movements in Spain, is an important voice here because he places Barcelona's 2017 protests in the city's longer history. He reads them as a mix of continuity and change ${C("hughes")}. The continuity is that resident-led campaigns in Barcelona have long resisted market-driven city development. The change is the new target, the tourism industry itself, and the confrontational direct action some activists used against local businesses and foreign tourists. Much of the wider movement criticized those tactics ${C("hughes")}.`,`The same anger has grown since. In October 2026, hundreds of thousands of people marched in Barcelona, Madrid, and other Spanish cities over housing costs they link to mass tourism and short-term rentals ${C("mekles")}.`,`Khamdevi and Bott, urban planning researchers at the University of Stuttgart, carry the same stance to Bali. They report that many residents consider tourism a failure and strongly protested the Benoa Bay plan to build tourism developments on a sacred ceremonial site ${C("khamdevi")}.`],
    quote:["continuity and change","Hughes, on Barcelona's 2017 protests","hughes"]},
   {id:"government",name:"Governments & policymakers",color:"var(--muted)",at:52,
-   claim:"Tourism should be steered with rules instead of ended. Regulation and taxes can cut down tourism's harms while keeping its benefits.",
+   claim:"For voters and the officials who answer to them, tourism should be steered with rules instead of ended, because taxes and limits can reduce its harms while keeping the jobs and revenue it brings.",
    facts:{Reasoning:"Regulation and taxes can reduce harms and keep benefits.",Evidence:"Visitor data and tax structures.",Audience:"Voters and industry.",Values:"Economic stability and public order."},
-   more:[`Barcelona's policy moves show this position: a combined city surcharge and Catalan tourist tax starting April 1, and plans to restrict short-stay cruise tourism ${C("mekles")}.`,`Across 2,742 Spanish news items, governance shows up as the answer to tourismification, the process by which a city becomes more and more organized around tourism ${C("gonzalez")}.`],
-   quote:["Not one tourist more","Barcelona's sustainable tourism commissioner, qtd. in Mekles","mekles"]},
+   more:[`Barcelona's recent moves show this position at work. Since April 1, 2026, the city has added a €5 ($5.60) surcharge per person per night on top of the Catalan tourist tax, for a combined €7–12 depending on hotel category. The council has also approved raising the cruise-passenger surcharge to the legal maximum of $27 a day, and in September 2026 the city finalized plans to restrict short-stay cruise tourism ${C("mekles")}.`,`The press frames the issue the same way. Francesc González-Reverté and Anna Soliguer-Guix, tourism researchers at the Open University of Catalonia, studied 2,742 news items, meaning articles in the Spanish press from 2008 to 2020. They found governance presented as the answer to tourismification, the process by which a city becomes more and more organized around tourism ${C("gonzalez")}.`],
+   quote:["Not one tourist more","José Antonio Donaire, Barcelona's commissioner for sustainable tourism, qtd. in Mekles","mekles"]},
   {id:"economy",name:"Tourism economy & visitors",color:"var(--sun)",at:8,
-   claim:"Tourism's economic benefits are large and hard to replace, so it should continue.",
-   facts:{Reasoning:"Jobs and local business income.",Evidence:"Visitor counts and spending estimates.",Audience:"Policymakers, investors, and travelers.",Values:"Economic opportunity and the freedom to explore."},
-   more:[`Mekles cites the Barcelona Tourism Observatory for 26.1 million visitors and roughly $15.4 billion in direct spending ${C("mekles")}.`,`In Bali, tourism now outweighs farming as the main source of income, and Sanur residents partly welcome it because the income funds rituals ${C("putra")}. Both sources treat visitor spending as the starting point for judging tourism.`],
+   claim:"For readers who work in travel or depend on it, tourism should continue, because its economic benefits are large and hard to replace.",
+   facts:{Reasoning:"Jobs and local business income.",Evidence:"Visitor counts, spending estimates, and how the press frames tourism.",Audience:"Policymakers, investors, and travelers.",Values:"Economic opportunity and the freedom to explore."},
+   more:[`Jessica Mekles, a lifestyle team editor at Fox News Digital, cites the Barcelona Tourism Observatory for 26.1 million visitors and roughly $15.4 billion in direct spending in 2025 ${C("mekles")}.`,`Even critical coverage keeps tourism at the center. González-Reverté and Soliguer-Guix found that Spanish press coverage grew more critical between 2008 and 2020 but still treats tourism as a necessary and strategic part of Barcelona ${C("gonzalez")}.`,`In Bali, tourism now outweighs farming as Sanur's main source of income, and residents partly welcome it because the income pays for their rituals ${C("putra")}. Each of these sources treats visitor spending as the starting point for judging tourism.`],
    quote:null},
   {id:"stewards",name:"Cultural & environmental stewards",color:"var(--bali)",at:70,
-   claim:"Tourism has to be shaped to protect land, water, ritual, and the identity of host communities.",
+   claim:"For readers who care about heritage and the environment, tourism has to be shaped to protect land, water, ritual, and the identity of host communities, because development driven by visitor demand wears away what makes a place distinctive.",
    facts:{Reasoning:"Development driven by visitor demand wears away what makes a place distinctive.",Evidence:"Land-use data and community interviews.",Audience:"Planners, academics, and local communities.",Values:"Tradition and ecological harmony."},
-   more:[`Maha Putra et al. fit this position through Sanur, documenting farmland falling from eighty-one to twenty-two hectares between 1993 and 2009 ${C("putra")}.`,`Khamdevi and Bott add the sacred Benoa Bay site and community-run sustainable tourism in North Bali ${C("khamdevi")}.`],
+   more:[`Maha Putra et al., researchers in architecture and urban planning, show this position through Sanur. Agricultural land there fell from 81 to 22 hectares between 1993 and 2009, a loss of 59 hectares, as development spread onto rice fields that residents still value ${C("putra")}.`,`The cultural stakes are just as concrete. Sanur's residents use tourism income to fund rituals, and the authors' negotiation platform starts with cosmology, the Balinese religious worldview, before physical development ${C("putra")}.`,`Khamdevi and Bott add the sacred ceremonial site at Benoa Bay, which the reclamation plan would have covered with leisure development. They also point to outside influence changing traditional Balinese houses and buildings, and to community-run sustainable tourism in North Bali as an alternative ${C("khamdevi")}.`],
    quote:["should not compromise the preservation of natural resources and the rituals","Maha Putra et al., on adapting to global tourism","putra"]}
 ];
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -508,7 +640,7 @@ document.addEventListener("click",e=>{
   if(!c){if(!e.target.closest(".pop"))closePop();return}
   e.preventDefault();const k=c.dataset.src,s=SOURCES[k];closePop();
   pop=document.createElement("div");pop.className="pop";pop.setAttribute("role","dialog");
-  pop.innerHTML=`<span class="eyebrow">Source</span><div>${s.mla}</div><p style="margin-top:10px"><a href="#src-${k}" data-jump="${k}">Read the annotation →</a></p>`;
+  pop.innerHTML=`<span class="eyebrow">Source</span><div>${s.mla}</div>${s.cred?`<p class="cred">${s.cred}</p>`:""}<p style="margin-top:10px"><a href="#src-${k}" data-jump="${k}">Read the annotation →</a></p>`;
   document.body.appendChild(pop);
   const r=c.getBoundingClientRect(),w=pop.offsetWidth;
   pop.style.left=Math.max(16,Math.min(scrollX+r.left,scrollX+innerWidth-w-16))+"px";
